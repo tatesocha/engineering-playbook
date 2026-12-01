@@ -7,5 +7,11 @@
     "url": "https://github.com/tatesocha"
   },
   "repository": "https://github.com/tatesocha/engineering-playbook",
-  "keywords": ["code-review", "security", "bug-hunt", "engineering-process"]
+  "license": "MIT",
+  "keywords": [
+    "code-review",
+    "security",
+    "bug-hunt",
+    "engineering-process"
+  ]
 }

@@ -58,6 +58,10 @@ class SkillStructureTests(unittest.TestCase):
         self.assertEqual(entry["source"], "./")
         self.assertEqual(entry["version"], plugin["version"])
 
+    def test_license(self):
+        self.assertTrue(read(ROOT, "LICENSE").startswith("MIT License"))
+        self.assertEqual(json.loads(read(ROOT, ".claude-plugin", "plugin.json"))["license"], "MIT")
+
     def test_credit_present(self):
         self.assertIn("github.com/elementalsouls/Claude-BugHunter", read(SKILL_DIR, "SKILL.md"))
 

@@ -101,6 +101,10 @@ python3 -m unittest discover -s tests -t .
 
 CI runs both on every pull request (`.github/workflows/checks.yml`).
 
+## Licence
+
+[MIT](LICENSE). The bug-hunt method credits Claude-BugHunter, also MIT for code and CC BY 4.0 for content.
+
 ## Dates
 
 Each document states the date it reflects. Policies were written in November 2026 and change as they are run. Check the date before relying on a rule.
