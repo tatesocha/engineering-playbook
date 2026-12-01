@@ -53,13 +53,14 @@ STACK_DEPS = {
     "openai": "OpenAI SDK", "express": "Express", "hono": "Hono", "fastify": "Fastify",
     "wrangler": "Cloudflare Workers", "flask": "Flask", "django": "Django",
     "fastapi": "FastAPI", "requests": "requests", "httpx": "httpx",
-    "jsonwebtoken": "jsonwebtoken", "jose": "jose", "posthog-js": "PostHog",
+    "jsonwebtoken": "jsonwebtoken", "jose": "jose", "modal": "Modal", "posthog-js": "PostHog",
     "@sentry/react-native": "Sentry", "@sentry/nextjs": "Sentry", "resend": "Resend",
 }
 
 PY_DEPS = {"flask": "Flask", "django": "Django", "fastapi": "FastAPI", "requests": "requests",
            "httpx": "httpx", "anthropic": "Anthropic SDK", "openai": "OpenAI SDK", "stripe": "Stripe",
-           "pyjwt": "PyJWT", "sqlalchemy": "SQLAlchemy", "boto3": "AWS SDK", "supabase": "Supabase client"}
+           "pyjwt": "PyJWT", "sqlalchemy": "SQLAlchemy", "boto3": "AWS SDK", "supabase": "Supabase client",
+           "modal": "Modal"}
 
 # Entry points: path globs that receive untrusted input or run with privilege.
 # Paths that hold tests, fixtures or deliberately vulnerable samples. Signals there are
@@ -74,7 +75,8 @@ ENTRY_GLOBS = {
     "next-middleware": ["middleware.ts", "middleware.js", "src/middleware.ts", "src/middleware.js"],
     "supabase-edge-function": ["supabase/functions/*"],
     "cloudflare-pages-function": ["functions/*"],
-    "cloudflare-worker-config": ["wrangler.toml", "*/wrangler.toml", "wrangler.json*"],
+    "cloudflare-worker-config": ["wrangler.toml", "*/wrangler.toml", "wrangler.json*", "*/wrangler.json*"],
+    "fly-app-config": ["fly.toml", "*/fly.toml"],
     "sql-migration": ["*migrations/*.sql"],
     "github-workflow": [".github/workflows/*.yml", ".github/workflows/*.yaml"],
     "expo-app-config": ["app.json", "app.config.ts", "app.config.js", "eas.json"],
@@ -88,7 +90,7 @@ ENTRY_STACK = {
     "next-route-handler": "Next.js", "next-pages-api": "Next.js", "next-middleware": "Next.js",
     "supabase-edge-function": "Supabase Edge Functions", "cloudflare-pages-function": "Cloudflare Pages Functions",
     "cloudflare-worker-config": "Cloudflare Workers", "github-workflow": "GitHub Actions",
-    "expo-app-config": "Expo", "container": "Docker",
+    "expo-app-config": "Expo", "container": "Docker", "fly-app-config": "Fly.io",
 }
 
 
@@ -165,6 +167,22 @@ RULES = [
        "abuse", "sends email or SMS: who can trigger it, to which recipient, how often", CODE),
     _r("bot-check", r"turnstile|recaptcha|hcaptcha|siteverify", "abuse",
        "bot check present: confirm it is switched on and fails closed", CODE + (".html",), re.I, ranks=False),
+    # infra: containers and platform config
+    _r("docker-root-or-remote", r"^\s*USER\s+root\b|^\s*ADD\s+https?://|curl[^\n|]*\|\s*(ba)?sh|wget[^\n|]*\|\s*(ba)?sh",
+       "infra", "container runs as root or pipes a remote script into a shell", (), re.M | re.I,
+       paths=("*Dockerfile*", "*.dockerfile")),
+    _r("docker-secret-in-build", r"^\s*(ARG|ENV)\s+\w*(SECRET|TOKEN|PASSWORD|API_KEY|PRIVATE)\w*", "infra",
+       "secret passed as a build arg or baked into the image", (), re.M | re.I, paths=("*Dockerfile*", "*.dockerfile")),
+    _r("platform-plain-vars", r"^\s*\[(env|vars)\]", "infra",
+       "plain config block: values here are visible in the repo and the dashboard, never secrets", (".toml", ".jsonc", ".json"),
+       re.M, paths=("*fly.toml", "*wrangler.toml", "*wrangler.json*")),
+    _r("fly-public-service", r"^\s*\[\[services\]\]|^\s*\[http_service\]|force_https\s*=\s*false", "infra",
+       "public Fly service: check auth on every route, HTTPS forced, internal ports private", (".toml",), re.M,
+       paths=("*fly.toml",)),
+    _r("modal-endpoint", r"@(modal\.)?(web_endpoint|fastapi_endpoint|asgi_app|wsgi_app|web_server)\b|requires_proxy_auth", "infra",
+       "public Modal endpoint: anyone with the URL can call it unless it checks auth or uses proxy auth", PY),
+    _r("modal-secret", r"modal\.Secret\.from_(name|dict|dotenv)", "infra",
+       "Modal secret wiring: from_dict and from_dotenv put values in code or files", PY),
     # llm / agents
     _r("llm-call", r"messages\.create\(|chat\.completions|responses\.create\(|generateText\(|streamText\(",
        "llm", "model call: what untrusted text reaches the prompt, what tools it can call", CODE),

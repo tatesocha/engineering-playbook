@@ -62,6 +62,16 @@ class SkillStructureTests(unittest.TestCase):
         self.assertTrue(read(ROOT, "LICENSE").startswith("MIT License"))
         self.assertEqual(json.loads(read(ROOT, ".claude-plugin", "plugin.json"))["license"], "MIT")
 
+    def test_changelog_matches_version(self):
+        plugin = json.loads(read(ROOT, ".claude-plugin", "plugin.json"))
+        top = re.search(r"^## (\d+\.\d+\.\d+)", read(ROOT, "CHANGELOG.md"), re.M)
+        self.assertIsNotNone(top)
+        self.assertEqual(top.group(1), plugin["version"])
+
+    def test_no_instruction_file_in_templates(self):
+        # A CLAUDE.md in a subfolder is loaded as instructions for that folder.
+        self.assertFalse(os.path.exists(os.path.join(ROOT, "templates", "CLAUDE.md")))
+
     def test_credit_present(self):
         self.assertIn("github.com/elementalsouls/Claude-BugHunter", read(SKILL_DIR, "SKILL.md"))
 

@@ -24,6 +24,11 @@ Copy this structure. Keep it to what a fixer needs; the trace is the evidence.
 - **Fix:** <smallest change, with the file and the line>
 - **Test to add:** <the regression test that would fail today and pass after the fix>
 
+## Dependency advisories
+
+<from dep_audit.py: advisories whose vulnerable code is not shown reachable, one line each with the fix version.
+An advisory with a reachable path is a finding above instead.>
+
 ## Retractions
 
 ### <candidate>
