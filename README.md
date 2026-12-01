@@ -8,9 +8,10 @@ No product code lives here.
 
 | Path | What it holds |
 |---|---|
-| [`practices/`](practices/) | Standing rules: [merging and production](practices/merging-and-production.md), [bug lifecycle](practices/bug-lifecycle.md), [labels and triage](practices/labels-and-triage.md), [agent workflow](practices/agent-workflow.md), [instruction files](practices/instruction-files.md), [interview before building](practices/interview-before-building.md) |
+| [`practices/`](practices/) | Standing rules. Shipping: [merging and production](practices/merging-and-production.md), [deploy and rollback](practices/deploy-and-rollback.md), [testing](practices/testing.md), [dependencies](practices/dependencies.md). Running: [incidents](practices/incidents.md), [secrets](practices/secrets.md), [bug lifecycle](practices/bug-lifecycle.md), [labels and triage](practices/labels-and-triage.md). Agents: [agent workflow](practices/agent-workflow.md), [instruction files](practices/instruction-files.md), [interview before building](practices/interview-before-building.md) |
 | [`case-studies/`](case-studies/) | Why each rule exists, with the trade-offs: [1 release cut](case-studies/01-release-cut-policy.md), [2 proof gate](case-studies/02-proof-gate.md), [3 risk-tiered merge](case-studies/03-risk-tiered-merge.md), [4 read-only agent bridge](case-studies/04-meeting-room-agents-and-bridge.md), [5 agent skills and CI spend](case-studies/05-agent-workflow-skills-and-cost.md) |
-| [`skills/bug-hunt/`](skills/bug-hunt/SKILL.md) | The bug-hunt review: procedure, 12 bug-class checklists, report template, and the surface-map script |
+| [`skills/bug-hunt/`](skills/bug-hunt/SKILL.md) | The bug-hunt review: procedure, 13 bug-class checklists, report template, the surface-map and dependency-advisory scripts, and a [sample run](skills/bug-hunt/examples/sample-report.md) |
+| [`templates/`](templates/) | Files to copy into a product repo: PR and bug templates, a starter `CLAUDE.md`, decision record, postmortem, Dependabot config |
 | [`scripts/`](scripts/) | Repo checks: [`check_links.py`](scripts/check_links.py) |
 | [`tests/`](tests/) | Unit tests for the scripts and the skill's structure |
 | [`.claude-plugin/`](.claude-plugin/) | Makes the repo installable as a Claude Code plugin |
@@ -41,12 +42,15 @@ cd ~/code/your-repo   # the repository to review
 claude "Run the bug hunt in ~/engineering-playbook/skills/bug-hunt/SKILL.md against this repo, full mode."
 ```
 
-**Map the surface only,** without a model (Python 3.9+, standard library):
+**Run the scripts only,** without a model (Python 3.9+, standard library):
 
 ```bash
 python3 -I ~/engineering-playbook/skills/bug-hunt/scripts/map_surface.py ~/code/your-repo
 python3 -I ~/engineering-playbook/skills/bug-hunt/scripts/map_surface.py ~/code/your-repo --since main --json
+python3 -I ~/engineering-playbook/skills/bug-hunt/scripts/dep_audit.py ~/code/your-repo   # sends package names and versions to npm and PyPI
 ```
+
+To see what a finished run looks like first, read the [sample report](skills/bug-hunt/examples/sample-report.md) for the made-up repo next to it.
 
 Reports go to `~/.bug-hunt/<repo>/`, outside every repository, so findings about a private repo never land in this public one. Each report ends with the commit it reviewed; pass that commit as `--since` on the next run to review only what changed.
 
@@ -100,6 +104,10 @@ python3 -m unittest discover -s tests -t .
 ```
 
 CI runs both on every pull request (`.github/workflows/checks.yml`).
+
+## Security
+
+Report a vulnerability in this repository's scripts as [SECURITY.md](SECURITY.md) says. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence
 

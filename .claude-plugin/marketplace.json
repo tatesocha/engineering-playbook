@@ -12,9 +12,13 @@
       "name": "engineering-playbook",
       "source": "./",
       "description": "Read-only bug and security review (bug-hunt skill) for any repository, in full or diff mode.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "development",
-      "tags": ["code-review", "security", "bug-hunt"]
+      "tags": [
+        "code-review",
+        "security",
+        "bug-hunt"
+      ]
     }
   ]
 }

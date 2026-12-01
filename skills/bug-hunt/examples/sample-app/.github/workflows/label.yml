@@ -1,0 +1,11 @@
+name: label
+on: pull_request_target
+permissions:
+  pull-requests: write
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ github.event.pull_request.title }}" | grep -qi fix && gh pr edit ${{ github.event.pull_request.number }} --add-label bug
+        env:
+          GH_TOKEN: ${{ github.token }}

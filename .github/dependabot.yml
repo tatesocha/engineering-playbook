@@ -1,0 +1,9 @@
+# This repository's only third-party dependencies are its GitHub Actions.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule: { interval: "weekly", day: "monday" }
+    groups:
+      actions:
+        patterns: ["*"]
