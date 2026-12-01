@@ -41,12 +41,11 @@ flowchart LR
 - thermos (MIT, Copyright 2026 Cursor), from the cursor/plugins repository.
 - ponytail (MIT, Copyright 2026 DietrichGebert).
 
-## Result
+## Status on 3 November 2026
 
-<!-- Fill only with verified results. Do not estimate. -->
-- Verification skills run in a live session: _not yet; the scripts they cite were checked to exist, nothing more_
-- Docs-only change reports green with the slow lanes skipped: _to be confirmed on the first such change_
-- Two parallel agents with separate database stacks on one machine: _to be verified with a real stack_
+- Verification skills: the scripts they cite were checked to exist; the skills had not yet run in a live session.
+- Docs-only CI path: to be confirmed on the first docs-only change after the cut.
+- Parallel agents with separate database stacks: not yet verified on a real machine.
 
 ## What I would change
 

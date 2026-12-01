@@ -1,0 +1,20 @@
+{
+  "name": "tatesocha",
+  "owner": {
+    "name": "Tate Socha",
+    "url": "https://github.com/tatesocha"
+  },
+  "metadata": {
+    "description": "Engineering process and review skills from Tate Socha's engineering playbook."
+  },
+  "plugins": [
+    {
+      "name": "engineering-playbook",
+      "source": "./",
+      "description": "Read-only bug and security review (bug-hunt skill) for any repository, in full or diff mode.",
+      "version": "1.0.0",
+      "category": "development",
+      "tags": ["code-review", "security", "bug-hunt"]
+    }
+  ]
+}

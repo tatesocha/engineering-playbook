@@ -51,11 +51,14 @@ A scheduled sweep compares open handoffs against the checklist and flags any han
 - Checklists add a few minutes to each handoff. The team judged that cheaper than a second round of questions.
 - A checklist can be ticked falsely. The sweep and the quoted evidence are the check against that, not the tick itself.
 
-## Result
+## Measures
 
-<!-- Fill only with verified counts from the sweep reports. Do not estimate. -->
-- Handoffs flagged by the sweep, by week: _to be filled from sweep reports_
-- Repeat questions to the decision maker: _to be counted, not estimated_
+Counted from the sweep reports, never estimated. No verified counts are published here yet.
+
+| Measure | Source |
+|---|---|
+| Handoffs flagged by the sweep, by week | Sweep reports |
+| Repeat questions to the decision maker | Decision queue |
 
 ## What I would change
 

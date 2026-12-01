@@ -1,0 +1,19 @@
+# Instructions for this repository
+
+A public playbook: Markdown policies, case studies, and the bug-hunt skill. No product code.
+
+## Before handing back any change
+- Run `python3 -I scripts/check_links.py` and `python3 -m unittest discover -s tests -t .`. Quote both results.
+- Run `claude plugin validate .` after touching `.claude-plugin/` or `skills/`.
+
+## Content rules
+- Markdown only, so pages render on GitHub. Diagrams are Mermaid blocks, not HTML or images.
+- Every document carries a `Date reflected:` line. Update it, or add a dated note, when a rule changes.
+- Never publish findings, file paths, or secrets from a private repository here. Bug-hunt reports live in `~/.bug-hunt/`, never in this repo, because this repo is public.
+- No private links (claude.ai artifacts, private PRs), customer data, or internal metrics. A measure is named with its source; a count is published only once verified.
+- Rules carry their reason on the same line.
+
+## Bug-hunt skill
+- Every bug class the map script emits (`RULES` in `skills/bug-hunt/scripts/map_surface.py`) has a checklist in `skills/bug-hunt/classes/<class>.md` and a row in the SKILL.md class table. `tests/test_skill_structure.py` enforces this.
+- The map script stays standard-library only, read-only, and never prints a matched line, because its output goes into reports.
+- Content adapted from Claude-BugHunter keeps the credit line in SKILL.md. Nothing from it is copied verbatim.

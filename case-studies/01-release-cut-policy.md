@@ -63,16 +63,20 @@ flowchart TD
 - **Tier 2, device walk after the cut:** anything the simulator cannot exercise, such as gestures, camera, push, and sign-in codes. Listed as cannot be simmed. Stays open until walked on a device.
 - **Tier 3, no walk:** copy-only, backend, feature-flagged-off, and documentation changes. Passing checks and a code read are enough.
 
-Walks never block a merge. Tier 1 and Tier 2 items are tracked until they are walked, and a failed walk becomes a bug item (see [bug lifecycle](../bug-lifecycle.md)).
+Walks never block a merge. Tier 1 and Tier 2 items are tracked until they are walked, and a failed walk becomes a bug item (see [bug lifecycle](../practices/bug-lifecycle.md)).
 
 **Measures we track.** Bugs found after each cut, and reverts after low-risk merges. Both are reported from the record, not estimated.
 
-## Result
+## Measures
 
-<!-- Fill only with verified numbers from the cut reports. Do not estimate. -->
-- Cuts with a recorded go decision: _to be filled from cut reports_
-- Holds recorded with a reason: _to be filled from cut reports_
-- Release notes present for every cut since adoption: _to be filled_
+Counted from the cut reports, never estimated. No verified counts are published here yet.
+
+| Measure | Source |
+|---|---|
+| Cuts with a recorded go decision | Cut reports |
+| Holds, each with its reason | Cut reports |
+| Cuts with release notes and a log entry | Release log |
+| Bugs found after each cut | Bug items logged against the cut |
 
 ## What I would change
 

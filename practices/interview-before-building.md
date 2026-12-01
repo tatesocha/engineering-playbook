@@ -27,7 +27,7 @@ Skip it for a one-line fix with a failing test that already states the expected 
 4. **Write the answers down as the standard.** One short list: the done definition, the scope in, the scope out, the decisions made and their reasons. Record it where the team will see it, in the work item or the pull request, not only in the chat.
 5. **Play the plan back in five lines or fewer.** You approve it, or you correct one line. Only then does the build start.
 6. **Build against the standard.** When the agent reports, it reports against the list from step 4, one line per item, marked with the stage it reached.
-7. **Keep the answers.** A question answered once is not asked again. Anything the answers settled that will apply to later work goes into the [instruction file](agent-instructions.md).
+7. **Keep the answers.** A question answered once is not asked again. Anything the answers settled that will apply to later work goes into the [instruction file](instruction-files.md).
 
 ## Rules for the agent
 
@@ -65,6 +65,6 @@ A standard short enough to read in one minute, that answers:
 
 ## Related
 
-- The standard it produces is the "write the standard before starting" principle in the [README](README.md).
-- The instruction file that keeps the answers is covered in [instruction files for AI agents](agent-instructions.md).
-- The stage a piece of work reaches is checked against the [bug lifecycle](bug-lifecycle.md) and the proof gate in [case study 2](case-studies/02-proof-gate.md).
+- The standard it produces is the "write the standard before starting" principle in the [README](../README.md#principles).
+- The instruction file that keeps the answers is covered in [instruction files](instruction-files.md).
+- The stage a piece of work reaches is checked against the [bug lifecycle](bug-lifecycle.md) and the proof gate in [case study 2](../case-studies/02-proof-gate.md).
