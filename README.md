@@ -10,7 +10,7 @@ No product code lives here.
 |---|---|
 | [`practices/`](practices/) | Standing rules: [merging and production](practices/merging-and-production.md), [bug lifecycle](practices/bug-lifecycle.md), [labels and triage](practices/labels-and-triage.md), [agent workflow](practices/agent-workflow.md), [instruction files](practices/instruction-files.md), [interview before building](practices/interview-before-building.md) |
 | [`case-studies/`](case-studies/) | Why each rule exists, with the trade-offs: [1 release cut](case-studies/01-release-cut-policy.md), [2 proof gate](case-studies/02-proof-gate.md), [3 risk-tiered merge](case-studies/03-risk-tiered-merge.md), [4 read-only agent bridge](case-studies/04-meeting-room-agents-and-bridge.md), [5 agent skills and CI spend](case-studies/05-agent-workflow-skills-and-cost.md) |
-| [`skills/bug-hunt/`](skills/bug-hunt/SKILL.md) | The bug-hunt review: procedure, 11 bug-class checklists, report template, and the surface-map script |
+| [`skills/bug-hunt/`](skills/bug-hunt/SKILL.md) | The bug-hunt review: procedure, 12 bug-class checklists, report template, and the surface-map script |
 | [`scripts/`](scripts/) | Repo checks: [`check_links.py`](scripts/check_links.py) |
 | [`tests/`](tests/) | Unit tests for the scripts and the skill's structure |
 | [`.claude-plugin/`](.claude-plugin/) | Makes the repo installable as a Claude Code plugin |
