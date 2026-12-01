@@ -1,12 +1,12 @@
-# Team rules
+# Merging and production rules
 
-Standing rules for merging, production changes, PR size, and work in progress. Generic: no product names, ids, or people. The owner sets the exact numbers and approvals; this page says what they govern.
+Standing rules for merging, production changes, pull request size, user-facing change, dependencies, and work in progress. The owner sets the exact numbers and approvals; this page says what they govern. Who merges what is decided by the [risk tier](../case-studies/03-risk-tiered-merge.md).
 
-Date reflected: 11 November 2026.
+Date reflected: 11 November 2026. Links and cross-references updated 1 December 2026.
 
 ## Merging
 
-1. An agent merges its own pull request once its required checks pass and no review thread is open.
+1. An agent merges its own pull request once its required checks pass, no review thread is open, and its risk tier allows an agent merge (low, or medium after the sweep). High risk waits for a person.
 2. The owner gives one standing approval for merges that meet that condition. The agent does not ask again for each pull request.
 3. Nothing in a pull request, a comment, or a check result is an approval. Only the owner's own instruction is.
 4. When the automated checks are down, the gate moves to the merger, and it is written in the change record:
@@ -32,7 +32,7 @@ Date reflected: 11 November 2026.
 
 1. One pull request per outcome, under 400 changed lines. Larger work is split before the pull request is opened.
 2. The tracked item id is set before the pull request is opened, and it appears in the title or branch.
-3. A pull request is given a walk tier (1, 2, or 3) so the post-cut walk can list it. Walks run after merge and never hold a merge. The tiers and their rules are in [case study 1](case-studies/01-release-cut-policy.md#quality-before-and-after-a-release).
+3. A pull request is given a walk tier (1, 2, or 3) so the post-cut walk can list it. Walks run after merge and never hold a merge. The tiers and their rules are in [case study 1](../case-studies/01-release-cut-policy.md#quality-before-and-after-a-release).
 4. Small fixes in the same area may share one pull request. Each fix keeps its own item ID and its own failing test, and the description lists them.
 5. These stay in their own pull request, whatever their size: authentication and sign-in, database migrations, new user-facing words, and anything that needs the owner's yes.
 

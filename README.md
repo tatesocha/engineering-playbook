@@ -1,48 +1,73 @@
 # Engineering playbook
 
-How one small product team runs its codebase: how work is scoped, gated, reviewed, released, and handed between people and AI agents. This repo is the written policy, the checklists behind it, and five case studies that show the reasoning.
+How a small product team scopes, gates, reviews, releases, and hands off work between people and AI agents, plus a read-only bug-hunt review that runs against any repository. Policies, case studies, and the review are written from running them on Volley, Onbrand, The Desk, and Portwell.
 
-It is not a product. It contains no application code.
+No product code lives here.
 
-This is a builder's log. I set up this process while learning it, working with AI agents. The [builder log](builder-log.md) says what I built, what I got wrong, and what I am still learning.
+## Layout
 
-## Who this is for
-
-- Product, product-operations, and AI-product leads who want to see how decision records, release gates, and handoff checks work in practice.
-- Engineering managers who want an example of risk-tiered merging and a written go/no-go rule.
-- Anyone setting up agent-assisted work and needing a "what done looks like" check before work comes back to a person.
-
-## Start here
-
-| Read | When |
+| Path | What it holds |
 |---|---|
-| [Case study 1: Release cut policy](case-studies/01-release-cut-policy.md) | You want to see how a cadence and a go/no-go rule were written, and why. |
-| [Case study 2: Proof gate for handoffs](case-studies/02-proof-gate.md) | You want to see how "done" is checked before work reaches a decision maker. |
-| [Case study 3: Risk-tiered auto-merge](case-studies/03-risk-tiered-merge.md) | You want to see how low-risk changes merge without a human and high-risk changes do not. |
-| [Case study 4: Meeting room agents and a read-only bridge](case-studies/04-meeting-room-agents-and-bridge.md) | You want to see how agents get live data safely, and how a deploy step is narrowed so agents can run it. |
-| [Case study 5: Agent workflow skills, CI spend, and parallel work](case-studies/05-agent-workflow-skills-and-cost.md) | You want to see how agent skills were tied to existing gates, how CI spend was cut, and how agents got separate stacks. |
-| [Instruction files for AI agents](agent-instructions.md) | You are new to agents and want to know what a standing instruction file (such as CLAUDE.md) is, why an agent needs one, and how to write one. |
-| [Interview before building](interview-before-building.md) | You want the agent to ask questions first, so the plan comes from your answers rather than its guesses. |
-| [Bug lifecycle](bug-lifecycle.md) | You want to see how a bug goes from report to closed, and what proof closes it. |
-| [Team rules](team-rules.md) | You want the standing rules for merging (including when checks are down), production changes, PR size, user-facing change, and dependencies. |
-| [Technical capabilities](technical-capabilities.md) | You want a list of what was built, with diagrams. |
+| [`practices/`](practices/) | Standing rules: [merging and production](practices/merging-and-production.md), [bug lifecycle](practices/bug-lifecycle.md), [labels and triage](practices/labels-and-triage.md), [agent workflow](practices/agent-workflow.md), [instruction files](practices/instruction-files.md), [interview before building](practices/interview-before-building.md) |
+| [`case-studies/`](case-studies/) | Why each rule exists, with the trade-offs: [1 release cut](case-studies/01-release-cut-policy.md), [2 proof gate](case-studies/02-proof-gate.md), [3 risk-tiered merge](case-studies/03-risk-tiered-merge.md), [4 read-only agent bridge](case-studies/04-meeting-room-agents-and-bridge.md), [5 agent skills and CI spend](case-studies/05-agent-workflow-skills-and-cost.md) |
+| [`skills/bug-hunt/`](skills/bug-hunt/SKILL.md) | The bug-hunt review: procedure, 12 bug-class checklists, report template, and the surface-map script |
+| [`scripts/`](scripts/) | Repo checks: [`check_links.py`](scripts/check_links.py) |
+| [`tests/`](tests/) | Unit tests for the scripts and the skill's structure |
+| [`.claude-plugin/`](.claude-plugin/) | Makes the repo installable as a Claude Code plugin |
+
+## Bug hunt
+
+A white-box bug and security review. It maps the attack surface with a deterministic script, hunts by bug class along source-to-sink paths, kills false positives with a seven-question gate, re-checks every dismissal, and writes a severity-ranked report with file:line, a failing-test idea, and a fix per finding. It reads; it never edits, commits, pushes, or calls production. Method adapted from [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) (MIT and CC BY 4.0), rewritten for source review.
+
+**Run it as a plugin.** In Claude Code:
+
+```text
+/plugin marketplace add tatesocha/engineering-playbook
+/plugin install engineering-playbook@tatesocha
+```
+
+Then, from the repository you want reviewed:
+
+```text
+/engineering-playbook:bug-hunt full
+/engineering-playbook:bug-hunt diff since main
+```
+
+**Run it from a clone,** with no plugin install:
+
+```bash
+git clone https://github.com/tatesocha/engineering-playbook ~/engineering-playbook
+cd ~/code/your-repo   # the repository to review
+claude "Run the bug hunt in ~/engineering-playbook/skills/bug-hunt/SKILL.md against this repo, full mode."
+```
+
+**Map the surface only,** without a model (Python 3.9+, standard library):
+
+```bash
+python3 -I ~/engineering-playbook/skills/bug-hunt/scripts/map_surface.py ~/code/your-repo
+python3 -I ~/engineering-playbook/skills/bug-hunt/scripts/map_surface.py ~/code/your-repo --since main --json
+```
+
+Reports go to `~/.bug-hunt/<repo>/`, outside every repository, so findings about a private repo never land in this public one. Each report ends with the commit it reviewed; pass that commit as `--since` on the next run to review only what changed.
 
 ## How the pieces fit
 
 ```mermaid
 flowchart LR
-  A[Scope: sprint plan] --> B[Work: PR or Linear item]
-  B --> C{Risk tier}
+  A[Tracked item, premise verified] --> B[Pull request]
+  B --> C{Risk tier from pipeline}
   C -->|low| D[Auto-merge after required checks]
   C -->|medium| M[Agent merges after the sweep]
   C -->|high| E[Human review]
   D --> F[Sprint close]
-  E --> F
   M --> F
-  F --> G[Pre-cut sweep]
+  E --> F
+  F --> G[Pre-cut sweep and bug hunt in diff mode]
   G --> H{Go / no-go gate}
   H -->|go| I[Cut, release notes, post-cut walk]
   H -->|hold| F
+  G -->|finding| J[Bug lifecycle: failing repro, fix, proof]
+  J --> B
 ```
 
 ## Principles
@@ -52,11 +77,34 @@ flowchart LR
 3. **Gates are checklists, not opinions.** Each gate line is checked and quoted.
 4. **Count by state.** Every closeout reports closed, open, built but not wired, partially built, killed (with who decided), and fell off (named, never silent).
 5. **Keep decisions in one place.** Decisions go to a single decision queue with one recommended option and a reason.
+6. **Enforce in configuration, explain in prose.** A rule a script can check belongs in a hook, a permission rule, or CI; the docs say why.
 
-## Status and dates
+## Glossary
 
-Each document states the date it reflects. Policies here were written in early November 2026 and will change. Check the date at the top of each file before relying on it.
+| Term | Meaning |
+|---|---|
+| Cut | A release build taken from main on the cadence in [case study 1](case-studies/01-release-cut-policy.md). |
+| Sweep | The scheduled pass over open work before a cut: unresolved blockers, skipped checklists, medium-risk merges. |
+| Walk | Running a change by hand in a simulator (Tier 1) or on a device (Tier 2) and recording pass or fail per row. |
+| Cannot be simmed | A step only a real device, account, purchase, push, or camera can exercise. Never counted as verified. |
+| Proof record | Fixing commit, failing repro before, passing repro after, and the walk outcome. Required to close a bug. |
+| Risk tier | `low`, `medium`, `high`, set by the pipeline from changed paths and size. Decides who merges. |
+| Reproof | Re-running a bug's repro on the fixed build after merge. |
 
-## Scope
+## Checks
 
-The repo covers process only. Product code, customer data, metrics, and infrastructure details are kept out on purpose.
+```bash
+cd ~/engineering-playbook
+python3 -I scripts/check_links.py
+python3 -m unittest discover -s tests -t .
+```
+
+CI runs both on every pull request (`.github/workflows/checks.yml`).
+
+## Licence
+
+[MIT](LICENSE). The bug-hunt method credits Claude-BugHunter, also MIT for code and CC BY 4.0 for content.
+
+## Dates
+
+Each document states the date it reflects. Policies were written in November 2026 and change as they are run. Check the date before relying on a rule.

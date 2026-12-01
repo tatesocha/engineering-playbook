@@ -1,6 +1,6 @@
 # Bug lifecycle
 
-How a bug moves from report to closed, and what proof closes it. Generic: no product names, ids, or team members.
+How a bug moves from report to closed, and what proof closes it. Findings from a [bug hunt](../skills/bug-hunt/SKILL.md) enter at Intake like any other bug.
 
 Date reflected: 12 November 2026.
 
@@ -21,7 +21,7 @@ Intake, track, fix, validate, prove, close, then watch after the next cut.
 ## Intake
 
 1. Every bug becomes one tracked item before any work starts. Ideas and questions are not bugs.
-2. The item carries the `type: bug` label, one owner label and an assignee (see [triage and tagging](triage-and-tagging.md)).
+2. The item carries the `type: bug` label, one owner label and an assignee (see [labels and triage](labels-and-triage.md)).
 3. A bug found during a walk is logged against that walk and the cut it was found in.
 4. A duplicate is linked to the original and closed as a duplicate. It is never fixed twice.
 
@@ -44,7 +44,7 @@ Intake, track, fix, validate, prove, close, then watch after the next cut.
 - Report results in two lists, never mixed:
   - **Walked:** the repro was run and the result was seen. Pass or fail.
   - **Cannot be simmed:** the step needs a real device, a real account, a purchase, push, or the camera. Name the reason and the owner who can run it. Never report these as verified.
-- Give the fix a walk tier, using the same tiers as the post-cut walk (see [walk tiers](case-studies/01-release-cut-policy.md#quality-before-and-after-a-release)): Tier 1 for a visible or shared-flow fix, Tier 2 for anything only a device can show, Tier 3 for copy, backend, flag-off, or docs fixes.
+- Give the fix a walk tier, using the same tiers as the post-cut walk (see [walk tiers](../case-studies/01-release-cut-policy.md#quality-before-and-after-a-release)): Tier 1 for a visible or shared-flow fix, Tier 2 for anything only a device can show, Tier 3 for copy, backend, flag-off, or docs fixes.
 - The walk runs after merge and never holds it. Its result feeds the proof record in the next stage, and a Tier 1 or Tier 2 fix stays open until that walk is recorded.
 
 ## Prove
@@ -71,7 +71,7 @@ If one of these is false, the item stays open and the reason is written on it.
 ## Watch
 
 - A bug found after a cut is logged against that cut.
-- The measure is bugs found after each cut, reported from the record, not estimated (see [case study 1](case-studies/01-release-cut-policy.md)).
+- The measure is bugs found after each cut, reported from the record, not estimated (see [case study 1](../case-studies/01-release-cut-policy.md)).
 
 ## Closeouts
 

@@ -1,0 +1,17 @@
+{
+  "name": "engineering-playbook",
+  "description": "Tate Socha's engineering playbook as a Claude Code plugin. Ships the bug-hunt skill: a read-only, severity-ranked bug and security review of any repository, in full or diff mode.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Tate Socha",
+    "url": "https://github.com/tatesocha"
+  },
+  "repository": "https://github.com/tatesocha/engineering-playbook",
+  "license": "MIT",
+  "keywords": [
+    "code-review",
+    "security",
+    "bug-hunt",
+    "engineering-process"
+  ]
+}
