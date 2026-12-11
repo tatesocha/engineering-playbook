@@ -1,6 +1,6 @@
 <!-- Proof gate: tick each line, or write why it cannot be ticked. -->
 
-Tracked item: <!-- id; never TBD. The id is also in the branch name. -->
+Fixes <!-- item id, e.g. DESK-713; never TBD. The id is also in the branch name. Use "Part of DESK-713" when this PR does not finish the item. -->
 **Type:** <!-- bug | feature | chore -->
 **Walk tier:** <!-- 1 visible change or shared flow | 2 needs a device | 3 copy, backend, flag-off or docs -->
 
@@ -26,3 +26,4 @@ Tracked item: <!-- id; never TBD. The id is also in the branch name. -->
 - [ ] Nothing skipped, disabled, weakened, or deleted to get green.
 - [ ] No new dependency, secret, migration, production write, or user-facing words without the owner's yes, named here.
 - [ ] Risk label left to the pipeline.
+- [ ] After merge: the tracked item shows Done (or the bug's merged status); moved by hand and noted if the automation did not fire.

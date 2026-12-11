@@ -2,7 +2,7 @@
 
 Standing rules for merging, production changes, pull request size, user-facing change, dependencies, and work in progress. The owner sets the exact numbers and approvals; this page says what they govern. Who merges what is decided by the [risk tier](../case-studies/03-risk-tiered-merge.md).
 
-Date reflected: 11 November 2026. Links and cross-references updated 1 December 2026.
+Date reflected: 11 November 2026. Links and cross-references updated 1 December 2026. Merging rules 7 to 9 and production write 8 added 11 December 2026.
 
 ## Merging
 
@@ -17,6 +17,9 @@ Date reflected: 11 November 2026. Links and cross-references updated 1 December 
    - The merger reports the commit ID it merged.
 5. A merger never merges its own work alone. When the author is also the only merger, a second reader checks the diff from a fresh copy before merge.
 6. After an outage, the automated review runs again on every change merged during it, in merge order. Findings are fixed in new changes. Main is never rewritten to hide them.
+7. **An approval names its object.** "Merge 572" approves pull request 572 and nothing else; "apply 0486" approves migration 0486. A yes to a PR's wording, a plan, or a design is not a merge approval, and "yes" with no object is matched to the one open question or not used at all.
+8. **Two open PRs that touch the same files merge one at a time.** The second is rebased on the first's merge commit, its conflicts resolved by keeping both sides' intent, and its full checks run again on the new head before it merges. A green run on the old head does not carry over.
+9. **The merger closes the loop.** After merge: confirm the merge commit is on main, the tracked item is Done ([records that update themselves](records-that-update-themselves.md#tracked-item-closes-on-merge)), and any PR subscription or watcher is removed. Report the merge commit SHA.
 
 ## Production writes
 
@@ -27,6 +30,7 @@ Date reflected: 11 November 2026. Links and cross-references updated 1 December 
 5. A migration file is never edited once it is on main. A correction is a new migration.
 6. Reads of production data need the same explicit approval as writes.
 7. When code depends on a migration that is not yet applied, the migration goes first, or the code ships behind a flag that is off.
+8. Migration numbers are taken from the higher of main and the production ledger at the time the PR opens, and checked again just before merge. Parallel branches pick the same next number; the second to merge renumbers. Two files with one number apply in an order nobody chose.
 
 ## Pull request size and scope
 

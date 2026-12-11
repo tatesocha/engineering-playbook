@@ -2,7 +2,7 @@
 
 How work is labelled so people and agents sort it the same way, and which labels a pipeline sets so nobody can set them by hand.
 
-Date reflected: 12 November 2026. Diagram corrected for the medium tier on 1 December 2026.
+Date reflected: 12 November 2026. Diagram corrected for the medium tier on 1 December 2026. Rule 6 extended with the closing keyword on 11 December 2026.
 
 ## Taxonomy
 
@@ -25,7 +25,7 @@ Date reflected: 12 November 2026. Diagram corrected for the medium tier on 1 Dec
 3. **Stage and outcome before In Progress.**
 4. **Status matches reality.** An item closes only when its pull request is merged and its proof record is attached, or its decision is recorded.
 5. **Risk is never set by the author.** The pipeline sets it, so a risky change cannot be talked down.
-6. **The tracked item id is in the pull request title or branch,** set before the pull request opens.
+6. **The tracked item id is in the pull request title or branch,** set before the pull request opens, and the description carries a closing line (`Fixes DESK-713`) so the merge closes the item. A PR that does only part of an item writes `Part of DESK-713` instead, which links without closing. The merger checks the item's status after merge, because the tracker's merge rule is set per team and fails silently when unset ([records that update themselves](records-that-update-themselves.md#tracked-item-closes-on-merge)).
 
 ## How an item moves
 

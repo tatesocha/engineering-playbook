@@ -8,7 +8,7 @@ No product code lives here.
 
 | Path | What it holds |
 |---|---|
-| [`practices/`](practices/) | Standing rules. Shipping: [merging and production](practices/merging-and-production.md), [deploy and rollback](practices/deploy-and-rollback.md), [testing](practices/testing.md), [dependencies](practices/dependencies.md). Running: [incidents](practices/incidents.md), [secrets](practices/secrets.md), [bug lifecycle](practices/bug-lifecycle.md), [labels and triage](practices/labels-and-triage.md). Agents: [agent workflow](practices/agent-workflow.md), [instruction files](practices/instruction-files.md), [interview before building](practices/interview-before-building.md) |
+| [`practices/`](practices/) | Standing rules. Shipping: [merging and production](practices/merging-and-production.md), [deploy and rollback](practices/deploy-and-rollback.md), [testing](practices/testing.md), [dependencies](practices/dependencies.md). Running: [incidents](practices/incidents.md), [secrets](practices/secrets.md), [bug lifecycle](practices/bug-lifecycle.md), [labels and triage](practices/labels-and-triage.md). Agents: [agent workflow](practices/agent-workflow.md), [instruction files](practices/instruction-files.md), [interview before building](practices/interview-before-building.md). Records: [records that update themselves](practices/records-that-update-themselves.md) |
 | [`case-studies/`](case-studies/) | Why each rule exists, with the trade-offs: [1 release cut](case-studies/01-release-cut-policy.md), [2 proof gate](case-studies/02-proof-gate.md), [3 risk-tiered merge](case-studies/03-risk-tiered-merge.md), [4 read-only agent bridge](case-studies/04-meeting-room-agents-and-bridge.md), [5 agent skills and CI spend](case-studies/05-agent-workflow-skills-and-cost.md) |
 | [`skills/bug-hunt/`](skills/bug-hunt/SKILL.md) | The bug-hunt review: procedure, 13 bug-class checklists, report template, the surface-map and dependency-advisory scripts, and a [sample run](skills/bug-hunt/examples/sample-report.md) |
 | [`templates/`](templates/) | Files to copy into a product repo: PR and bug templates, a starter `CLAUDE.md`, decision record, postmortem, Dependabot config |
@@ -82,6 +82,7 @@ flowchart LR
 4. **Count by state.** Every closeout reports closed, open, built but not wired, partially built, killed (with who decided), and fell off (named, never silent).
 5. **Keep decisions in one place.** Decisions go to a single decision queue with one recommended option and a reason.
 6. **Enforce in configuration, explain in prose.** A rule a script can check belongs in a hook, a permission rule, or CI; the docs say why.
+7. **Records update when work lands.** A merge, deploy, applied migration, or shipped build updates the records that depend on it in the same step, by code, and a person checks the result ([records that update themselves](practices/records-that-update-themselves.md)).
 
 ## Glossary
 
