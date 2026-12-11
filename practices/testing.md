@@ -2,7 +2,7 @@
 
 The bar a change must clear before it is handed back, and which tests each kind of change needs.
 
-Status: draft for the owner's review. Date reflected: 1 December 2026.
+Status: draft for the owner's review. Date reflected: 1 December 2026. Property tests for fixed bugs and test data in production added 11 December 2026.
 
 ## Every change
 
@@ -15,6 +15,7 @@ Status: draft for the owner's review. Date reflected: 1 December 2026.
 | Change | Required test |
 |---|---|
 | Bug fix | A test that fails before the fix and passes after it, on the same commit ([bug lifecycle](bug-lifecycle.md)). The PR names it. |
+| Bug fix in a parser, validator, or formatter, or in code that handles money, dates, units, or counters | Also a property test over generated inputs (Hypothesis for Python, fast-check for TypeScript) that states the invariant the bug broke, with the failing input pinned as an explicit example so it runs every time |
 | New behaviour | Unit tests for the logic, and one test at the boundary the user or caller touches (route, function, screen) |
 | Auth, permissions, RLS | A test per role: the allowed caller succeeds, another user and an anonymous caller are refused |
 | Money, credits, limits | A concurrency test: N parallel requests against a balance of one, exactly one succeeds |
@@ -34,6 +35,10 @@ Status: draft for the owner's review. Date reflected: 1 December 2026.
 - A guard script or CI check has a test that shows it still catches what it is for (feed it the bad case, assert it fails).
 - Where logic is critical (approvals, money, signatures), mutation testing: every mutant must be killed by an assertion, not by a crash.
 - Flaky tests are fixed or deleted with the owner's yes, never retried until green. A concurrency test runs several times in CI.
+
+## Test data in production
+
+Tests and walks that write to production (a test signup, a sandbox purchase, a seeded account) mark their rows at write time: a `test` flag or tag set by the test, not inferred later from an email pattern. Every count, dashboard, and "last real signup" figure excludes marked rows. Unmarked test rows make a quiet week look busy, and the owner plans from that number.
 
 ## Coverage
 
