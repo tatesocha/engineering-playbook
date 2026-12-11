@@ -2,7 +2,7 @@
 
 When work lands, the records about it change in the same step: the tracked item closes, the release notes gain a line, the owner's queue loses an ask, the migration ledger gains a row. A record that waits for someone to remember it drifts, and people act on what it says.
 
-Date reflected: 11 December 2026.
+Date reflected: 11 December 2026. Deploy tags, the merged-not-deployed query, and the flag rule's safety-control exception added the same day.
 
 ## The rule
 
@@ -55,7 +55,7 @@ The job drafts the reply and the owner sends it, because a message to a real per
 | Mechanism | Every ask in the owner's queue carries a check that returns true once the ask is done: a query, an API read, a setting lookup. The job that posts the queue runs every check first and drops the asks whose check passes. |
 | Check | An ask is added with its check. For a pure decision (pick a name, choose an option) the check is that the owner's answer is recorded. An ask with no check of either kind is refused, because nobody can tell when it is done. |
 
-Examples of checks: the PR is merged (`gh api repos/OWNER/REPO/pulls/NUMBER --jq .merged`); the secret exists (`flyctl secrets list`); the migration's object exists (a `select` against the catalog); the deploy is live (the version endpoint returns the expected commit).
+Examples of checks: a deploy is owed while `git log preview-deployed..origin/main` returns commits; the PR is merged (`gh api repos/OWNER/REPO/pulls/NUMBER --jq .merged`); the secret exists (`flyctl secrets list`); the migration's object exists (a `select` against the catalog); the deploy is live (the version endpoint returns the expected commit).
 
 ## Migrations mark themselves applied
 
@@ -72,15 +72,34 @@ Applying still needs the owner's "apply <number>" ([deploy and rollback](deploy-
 | | |
 |---|---|
 | Trigger | A production deploy finishes its probes. |
-| Mechanism | The deploy script writes one record (commit SHA, who approved, time, probe result) and comments on every tracked item whose id appears in the commits between the previously deployed SHA and this one. |
-| Check | `git merge-base --is-ancestor <merge-commit> <deployed-sha>` is true for every item the record claims shipped, using the merge commit on main ([checking what shipped](deploy-and-rollback.md#checking-what-shipped)). |
+| Mechanism | The deploy runs from a clean worktree at the approved commit on main ([running a deploy by hand](deploy-and-rollback.md#running-a-deploy-by-hand)). It prints notes from the commits since the last deploy tag, deploys, and probes. Only when the probes pass does it write the record into the repository: an annotated tag named for the environment and time (`preview-2026-12-11T023612Z`) whose message holds the notes, the probe result, the image, and who approved, then it moves a pointer tag (`preview-deployed`) to the same commit and pushes both. It also comments on every tracked item whose id appears in those commits. A failed deploy or probe writes no tag, so the tags only ever mark commits that passed. |
+| Check | `git merge-base --is-ancestor <merge-commit> preview-deployed` is true for every item the record claims shipped, using the merge commit on main ([checking what shipped](deploy-and-rollback.md#checking-what-shipped)). |
+
+```bash
+TAG="preview-$(date -u +%Y-%m-%dT%H%M%SZ)" \
+  && git tag -a "$TAG" -F deploy-notes.txt "$SHA" \
+  && git tag -f preview-deployed "$SHA" \
+  && git push origin "$TAG" && git push -f origin preview-deployed
+```
+
+The pointer tag is force-moved by design; the dated tags never move, so the history of what ran where stays in the repository. Tag names are per environment (`preview-`, `prod-`), because one pointer for two environments says nothing about either.
+
+### Merged but not deployed
+
+What is merged and not yet live is a query, not something anyone remembers:
+
+```bash
+git fetch origin main --tags --force && git log --oneline preview-deployed..origin/main
+```
+
+An empty result means everything merged is live on that environment. The owner's queue carries a "deploy owed" line only while this query returns commits, and drops it on its own once a deploy moves the pointer tag.
 
 ## A flag turned on for everyone opens its own cleanup
 
 | | |
 |---|---|
 | Trigger | A flag's default changes to on for all users. |
-| Mechanism | Each flag is registered with an owner and a removal date, because a flag with no owner never gets removed. The script or PR that flips it to on-for-all files a tracked item to delete the flag and its dead branch. A CI check fails once an on-for-all flag passes its removal date. |
+| Mechanism | Each flag is registered with an owner and a removal date, because a flag with no owner never gets removed. The script or pull request that flips it to on-for-all files a tracked item to delete the flag and its dead branch, and writes that item's id into the flag's registry row. A flag kept on purpose as a safety control (a kill switch for a paid provider, a maintenance mode) records that reason in the row instead. CI fails any on-for-all flag whose row has neither, and any whose removal date has passed. |
 | Check | The flag registry and the code agree: no flag in code that is missing from the registry, and the reverse. |
 
 ## What stays manual
