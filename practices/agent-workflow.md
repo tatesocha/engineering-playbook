@@ -49,10 +49,10 @@ A fix that is merged but not reproofed is not done. If the bug is still there, s
 Agents run many threads at once, and an ask left inside one thread gets lost. Every ask that waits on the owner goes into one numbered list, most urgent first.
 
 1. **One list, re-posted whenever it changes.** Never an ask that lives only in a thread.
-2. **Each line is ready to act on:** the exact words to reply with ("Merge 572", "apply 0486"), a direct link to where the owner acts, and, for a command, the full command that finds its own folder ([running a deploy by hand](deploy-and-rollback.md#running-a-deploy-by-hand)).
-3. **Each line has a check that clears it** ([records that update themselves](records-that-update-themselves.md#the-owners-queue-clears-itself)).
-4. **Only real decisions.** A choice the agent can make and the owner can reverse in a word is made, and stated, not asked. An answer the owner already gave in another thread is looked up, not asked again.
-5. **Commands are run before they are handed over,** on a copy where possible, so the owner is never the first to run them.
+2. **Each line is ready to act on:** the exact words to reply with ("Merge 123", "apply 0042"), a direct link to where the owner acts, and, for a command, the full command that finds its own folder ([running a deploy by hand](deploy-and-rollback.md#running-a-deploy-by-hand)).
+3. **Each line has a check that clears it** ([records update when work lands](records-that-update-themselves.md#the-owners-queue-clears-itself)).
+4. **Only real decisions,** because every question costs the owner a context switch. When the owner can reverse a choice in a word, the agent makes it and says what it chose. When the owner already answered in another thread, the agent looks the answer up.
+5. **Commands are tried before they are handed over:** a dry run (`wrangler deploy --dry-run`, a migration on a scratch copy) or a run on a copy, so the owner is not the first to find a typo. Commands an agent may not run in production are still tried this way.
 
 ## Checking results
 
@@ -64,7 +64,7 @@ A routine that runs on a timer (a watch, a nightly reconcile, a sweep) records e
 
 1. Each run writes one line: time, what it read, counts, and whether it posted.
 2. A run that did not happen (usage limit, crash, the host was down) is reported as missing on the next run. A gap in the log is never read as "nothing new".
-3. A watch has an end date and a final summary written from the recorded runs, then pauses itself.
+3. A watch has an end date and a final summary written from the recorded runs, then pauses itself, because a watch nobody reads keeps spending.
 
 ## Related
 

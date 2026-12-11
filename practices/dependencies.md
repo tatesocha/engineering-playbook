@@ -1,6 +1,6 @@
 # Dependencies
 
-How packages are added, kept current, and checked for known vulnerabilities.
+How packages and paid services are added, kept current, and checked.
 
 Status: draft for the owner's review. Date reflected: 1 December 2026. Paid services section added 11 December 2026.
 
@@ -26,7 +26,7 @@ Status: draft for the owner's review. Date reflected: 1 December 2026. Paid serv
 
 ## Paid services
 
-1. **Free first.** A paid service or plan is chosen only when the free option loses a capability or quality the work needs, and the choice is flagged to the owner with its monthly cost.
-2. **A hard cap at the provider before first use.** Set the provider's own spend limit or budget alert (model APIs, database, hosting, GPU), because an in-app cap does not stop a leaked key or a runaway loop that bypasses the app.
+1. **Free first.** A paid service or plan is chosen only when the free option loses a capability or quality the work needs, because a small monthly cost per service adds up across four products. The choice is flagged to the owner with its monthly cost.
+2. **A cap at the provider before first use,** because an in-app cap does not stop a leaked key or a loop that bypasses the app. Use a hard spend limit where the provider has one. Where it only offers a budget alert, set the alert and add a circuit breaker in the app that stops paid calls when the day's spend passes its limit.
 3. **An in-app cap per user or per day as well,** checked before the paid call, not after. The provider cap is the backstop; the in-app cap is what users meet.
 4. **Know the cost of one run.** Each paid operation (one model call path, one render, one GPU job) has a measured cost per run written next to its cap, so a price or plan change can be checked against it.

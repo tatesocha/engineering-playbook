@@ -15,7 +15,7 @@ Status: draft for the owner's review. Date reflected: 1 December 2026. Property 
 | Change | Required test |
 |---|---|
 | Bug fix | A test that fails before the fix and passes after it, on the same commit ([bug lifecycle](bug-lifecycle.md)). The PR names it. |
-| Bug fix in a parser, validator, formatter, or anything with arithmetic | Also a property test over generated inputs (Hypothesis for Python, fast-check for TypeScript) that states the invariant the bug broke, with the failing input pinned as an explicit example so it runs every time |
+| Bug fix in a parser, validator, or formatter, or in code that handles money, dates, units, or counters | Also a property test over generated inputs (Hypothesis for Python, fast-check for TypeScript) that states the invariant the bug broke, with the failing input pinned as an explicit example so it runs every time |
 | New behaviour | Unit tests for the logic, and one test at the boundary the user or caller touches (route, function, screen) |
 | Auth, permissions, RLS | A test per role: the allowed caller succeeds, another user and an anonymous caller are refused |
 | Money, credits, limits | A concurrency test: N parallel requests against a balance of one, exactly one succeeds |
