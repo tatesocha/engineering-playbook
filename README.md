@@ -8,7 +8,7 @@ No product code lives here.
 
 | Path | What it holds |
 |---|---|
-| [`practices/`](practices/) | Standing rules. Shipping: [merging and production](practices/merging-and-production.md), [deploy and rollback](practices/deploy-and-rollback.md), [testing](practices/testing.md), [dependencies](practices/dependencies.md). Running: [incidents](practices/incidents.md), [secrets](practices/secrets.md), [bug lifecycle](practices/bug-lifecycle.md), [labels and triage](practices/labels-and-triage.md). Agents: [agent workflow](practices/agent-workflow.md), [instruction files](practices/instruction-files.md), [interview before building](practices/interview-before-building.md). Records: [records update when work lands](practices/records-that-update-themselves.md) |
+| [`practices/`](practices/) | Standing rules. Shipping: [merging and production](practices/merging-and-production.md), [deploy and rollback](practices/deploy-and-rollback.md), [testing](practices/testing.md), [dependencies](practices/dependencies.md). Running: [incidents](practices/incidents.md), [secrets](practices/secrets.md), [bug lifecycle](practices/bug-lifecycle.md), [labels and triage](practices/labels-and-triage.md). Agents: [agent workflow](practices/agent-workflow.md), [agent harness](practices/agent-harness.md), [instruction files](practices/instruction-files.md), [interview before building](practices/interview-before-building.md). Records: [records update when work lands](practices/records-that-update-themselves.md) |
 | [`case-studies/`](case-studies/) | Why each rule exists, with the trade-offs: [1 release cut](case-studies/01-release-cut-policy.md), [2 proof gate](case-studies/02-proof-gate.md), [3 risk-tiered merge](case-studies/03-risk-tiered-merge.md), [4 read-only agent bridge](case-studies/04-meeting-room-agents-and-bridge.md), [5 agent skills and CI spend](case-studies/05-agent-workflow-skills-and-cost.md) |
 | [`guides/`](guides/) | Technical primers: [embeddings and loss for clothing](guides/embeddings-for-clothing.md) |
 | [`skills/bug-hunt/`](skills/bug-hunt/SKILL.md) | The bug-hunt review: procedure, 13 bug-class checklists, report template, the surface-map and dependency-advisory scripts, and a [sample run](skills/bug-hunt/examples/sample-report.md) |
@@ -96,6 +96,9 @@ flowchart LR
 | Proof record | Fixing commit, failing repro before, passing repro after, and the walk outcome. Required to close a bug. |
 | Risk tier | `low`, `medium`, `high`, set by the pipeline from changed paths and size. Decides who merges. |
 | Reproof | Re-running a bug's repro on the fixed build after merge. |
+| Bug family | Bugs that share one root cause, tracked as one item and scored by weight times fan-out ([bug lifecycle](practices/bug-lifecycle.md#bug-families)). |
+| Fan-out | The number of other places a bug family's cause is likely to appear. |
+| New-user check | A walk of the product as a brand-new account, with empty, loading, failure, and large-text screens, before each release ([testing](practices/testing.md#new-user-check-before-each-release)). |
 
 ## Checks
 

@@ -6,7 +6,7 @@
 ## Before handing back any change
 - Run `<type check command>` and `<test command>`. Quote the counts, skips, and result.
 - Never skip, disable, or weaken a test to get green. Say which test fails and why.
-- A bug fix carries a test that fails before the fix and passes after it, on the same commit.
+- A bug fix carries a test that fails before the fix and passes after it, on the same commit, and a property test that pins the failing input, because the repro covers one input and the property covers its neighbours.
 
 ## Merging
 - Risk labels come from the pipeline, never the author. `risk: low` may merge once required checks pass; `risk: high` waits for the owner.

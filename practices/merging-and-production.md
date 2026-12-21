@@ -2,7 +2,7 @@
 
 Standing rules for merging, production changes, pull request size, user-facing change, dependencies, and work in progress. The owner sets the exact numbers and approvals; this page says what they govern. Who merges what is decided by the [risk tier](../case-studies/03-risk-tiered-merge.md).
 
-Date reflected: 11 November 2026. Links and cross-references updated 1 December 2026. Merging rules 7 to 9 and production write 8 added 11 December 2026.
+Date reflected: 11 November 2026. Links and cross-references updated 1 December 2026. Merging rules 7 to 9 and production write 8 added 11 December 2026. User-facing change rule 4 added 21 December 2026.
 
 ## Merging
 
@@ -45,6 +45,7 @@ Date reflected: 11 November 2026. Links and cross-references updated 1 December 
 1. No screen is built before its approved design frame exists. If there is no frame, the work waits.
 2. New user-facing words are shown to the owner word for word before merge.
 3. A failure the user can see is written in words that were already approved. A failure that is silent is a bug, and making it visible is a fix.
+4. **Claims match the product.** Every claim the product makes about itself (pricing and plan pages, landing copy, onboarding, emails, the store listing) is checked against what is live, before it ships and again in a weekly sweep, because copy written ahead of the build drifts from it and a customer acts on what the page says. List each claim that can be checked, map it to the code, setting, or price that makes it true, and mark it true, planned, or false. A false claim is fixed by changing the words or shipping the feature, and the sweep reports the count of each. Claims about other people or companies (a comparison, a partner) are checked against their own public pages.
 
 ## Dependencies
 

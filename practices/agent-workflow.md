@@ -2,7 +2,7 @@
 
 Every step from a tracked item to a bug recreated on the fixed build and shown gone, with what runs today and what is planned. Converted from the value-chain diagram first published on 3 November 2026.
 
-Date reflected: 3 November 2026 (public copy). Steps 8 and 9 were planned, not built, on that date. Sections on the owner's queue, checking results, and scheduled runs added 11 December 2026.
+Date reflected: 3 November 2026 (public copy). Steps 8 and 9 were planned, not built, on that date. Sections on the owner's queue, checking results, and scheduled runs added 11 December 2026. No idle agents added 21 December 2026.
 
 ## The chain
 
@@ -66,7 +66,18 @@ A routine that runs on a timer (a watch, a nightly reconcile, a sweep) records e
 2. A run that did not happen (usage limit, crash, the host was down) is reported as missing on the next run. A gap in the log is never read as "nothing new".
 3. A watch has an end date and a final summary written from the recorded runs, then pauses itself, because a watch nobody reads keeps spending.
 
+## No idle agents
+
+A finished or blocked thread that waits for someone to notice it spends hours doing nothing while ready work sits in the queue.
+
+1. **A thread that finishes its item starts the next ready item** from the [scored backlog](labels-and-triage.md#scored-backlog) in the same turn, and says which one.
+2. **A blocked thread moves on.** It puts its ask in the owner's queue, names what it is blocked on, and starts its next ready item.
+3. **Every thread keeps a few ready items queued** (the owner sets how many), so finishing one never means waiting for the next to be planned.
+4. **The roll call looks for idle threads, not only crashed ones.** A thread with nothing in progress while ready items are queued is started on the next one, the same as a dropped session is restarted.
+5. **Every report ends with three lines:** on now, next, blocked.
+
 ## Related
 
 - [Bug lifecycle](bug-lifecycle.md): the proof record steps 2 and 10 produce.
 - [Bug hunt](../skills/bug-hunt/SKILL.md): a source of tracked items at step 1.
+- [Agent harness](agent-harness.md): models, review, spend limits, and tracing around each step.

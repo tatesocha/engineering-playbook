@@ -2,7 +2,7 @@
 
 How work is labelled so people and agents sort it the same way, and which labels a pipeline sets so nobody can set them by hand.
 
-Date reflected: 12 November 2026. Diagram corrected for the medium tier on 1 December 2026. Rule 6 extended with the closing keyword on 11 December 2026.
+Date reflected: 12 November 2026. Diagram corrected for the medium tier on 1 December 2026. Rule 6 extended with the closing keyword on 11 December 2026. Scored backlog and full cycles added 21 December 2026.
 
 ## Taxonomy
 
@@ -16,7 +16,7 @@ Date reflected: 12 November 2026. Diagram corrected for the medium tier on 1 Dec
 | Stage | Tracker label | Discover, Validate, Build, Launch, Evaluate, Iterate | Item owner | Required before In Progress |
 | Outcome | Tracker label | One of the product's outcome labels | Item owner | Required before In Progress |
 | Chunk | Tracker label | Chunk 1 to 3 | Planning owner | Which block of the cycle |
-| Impact, urgency | Tracker fields | 1 to 5 each | Item owner, reviewed in the weekly sweep | Ordering; reasoning written next to the score |
+| Impact, urgency | Tracker fields | 1 to 5 each | Item owner, reviewed in the weekly sweep | Inputs to the [score](#scored-backlog); reasoning written next to each |
 
 ## Rules
 
@@ -26,6 +26,23 @@ Date reflected: 12 November 2026. Diagram corrected for the medium tier on 1 Dec
 4. **Status matches reality.** An item closes only when its pull request is merged and its proof record is attached, or its decision is recorded.
 5. **Risk is never set by the author.** The pipeline sets it, so a risky change cannot be talked down.
 6. **The tracked item id is in the pull request title or branch,** set before the pull request opens, and the description carries a closing line (`Fixes ABC-123`) so the merge closes the item. A pull request that does only part of an item, or fixes a bug (which closes on its proof record, rule 4), writes `Part of ABC-123` instead and keeps the id out of its title and branch, which links without closing. The merger checks the item's status after merge, because the tracker's merge rule is set per team and fails silently when unset ([records update when work lands](records-that-update-themselves.md#tracked-item-closes-on-merge)).
+
+## Scored backlog
+
+Work is picked by a written score, not by feel, because a priority set by feel moves toward whoever asked last.
+
+1. **Every open item has a score from written inputs,** with each input and its reason on the item. Inputs are the owner's to choose (for example impact, urgency, reach, effort, risk, and fan-out for a [bug family](bug-lifecycle.md#bug-families)); a weighted score in the cost-of-delay-over-size family (WSJF) is one known shape.
+2. **The tracker's priority is set from the score,** never by hand, so the list on screen and the score agree.
+3. **Work is taken in score order.** Skipping a higher item needs a reason written on it.
+4. **Items that cannot move have their own lanes:** one for items that wait on the owner's decision or approval, one for items that need a real device or account. They are scored like the rest but do not hold up the main list, and each lane's count is reported, so a growing pile is visible.
+5. **Scores are recomputed in the weekly sweep.** A changed input carries its date and reason.
+
+## Cycles run to their end date
+
+1. **A cycle runs to its end date, and its items are finished,** never closed early because the list looks done enough.
+2. **Items are never moved out of a cycle to raise its completion figure,** because a percentage raised that way hides the work that did not get done. An item that will not finish stays in and is reported open, with its reason.
+3. **An item leaves a cycle only when it is killed or its plan changes,** with who decided, and the closeout counts it as moved, not done ([bug lifecycle](bug-lifecycle.md#closeouts)).
+4. **Finishing early pulls the next ready items in by score.** It does not end the cycle ([no idle agents](agent-workflow.md#no-idle-agents)).
 
 ## How an item moves
 

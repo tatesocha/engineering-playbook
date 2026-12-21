@@ -17,7 +17,10 @@ labels: "type: bug"
 <!-- exact steps or commands; test data only, never customer data or secrets -->
 ```
 
+**Root cause:** <!-- filled in at the fix: the assumption that was wrong, in one line; groups the bug into a family -->
+
 **Owner:** <!-- one person or agent -->
 
 <!-- Closes only when: the fix is merged, the repro failed before and passes after on the same build,
+     a property test pins the failing input,
      and any step only a device can run is listed with an owner instead of counted as passed. -->

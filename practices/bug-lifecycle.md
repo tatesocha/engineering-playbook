@@ -2,7 +2,7 @@
 
 How a bug moves from report to closed, and what proof closes it. Findings from a [bug hunt](../skills/bug-hunt/SKILL.md) enter at Intake like any other bug.
 
-Date reflected: 12 November 2026.
+Date reflected: 12 November 2026. Property test per fix, root cause at fix, and bug families added 21 December 2026.
 
 ## The stages
 
@@ -36,6 +36,8 @@ Intake, track, fix, validate, prove, close, then watch after the next cut.
 - Before starting, write the standard in one line: the repro steps and the expected result.
 - Show the repro failing on the current build. A fix with no failing repro is not a fix, it is a guess.
 - Change only what the repro needs. Unrelated cleanup goes in its own item.
+- Add a property test that states the invariant the bug broke, with the failing input pinned as an explicit example ([testing](testing.md#by-kind-of-change)), because the repro proves one input and the property covers the inputs next to it.
+- Write the root cause on the item in one line: the assumption that was wrong, not the symptom. It is what groups the bug into a family.
 - Never skip, disable, or quarantine a test to get green.
 
 ## Validate
@@ -53,6 +55,7 @@ The proof record for a bug holds:
 
 - the PR link and the commit SHA that landed on main;
 - the failing repro before the fix, and the passing repro after it, on the same build;
+- the name of the property test and the pinned failing input;
 - the walk outcome for each row, including silence-is-not-a-result rows marked as not run;
 - the cut the fix shipped in, once it is cut.
 
@@ -72,6 +75,16 @@ If one of these is false, the item stays open and the reason is written on it.
 
 - A bug found after a cut is logged against that cut.
 - The measure is bugs found after each cut, reported from the record, not estimated (see [case study 1](../case-studies/01-release-cut-policy.md)).
+
+## Bug families
+
+One fixed bug often has siblings with the same cause in other places. Fixing one site leaves the rest live, so bugs are grouped by root cause and the group is sized as work.
+
+1. **Bugs that share a root cause are one family,** tracked as one item that links each bug in it. A bug whose cause matches no family starts a new one.
+2. **Each family is searched for its other sites:** a code search for the pattern, and the family's property test run against every caller it fits. The number of likely sites is the family's fan-out.
+3. **Each family gets a score: weight times fan-out.** Weight comes from the worst bug in the family on the bug hunt's ranking (other users' data, money, production writes, code execution, everything else). The score and an hours estimate go on the item, so the work can be planned like any other.
+4. **A share of each cycle goes to the top families,** in score order. The owner sets the share. A family closes when every likely site is fixed or ruled out with a reason, each fix with its own property test.
+5. **The bug backlog and the property-test backlog are kept current:** every bug logged, every planned property test listed with its family and score, so the size of the remaining work is a number, not a guess.
 
 ## Closeouts
 

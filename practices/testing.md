@@ -2,7 +2,7 @@
 
 The bar a change must clear before it is handed back, and which tests each kind of change needs.
 
-Status: draft for the owner's review. Date reflected: 1 December 2026. Property tests for fixed bugs and test data in production added 11 December 2026.
+Status: draft for the owner's review. Date reflected: 1 December 2026. Property tests for fixed bugs and test data in production added 11 December 2026. On 21 December 2026: a property test for every fixed bug, checks that prove every test file ran, the new-user check, and the access check after migrations.
 
 ## Every change
 
@@ -15,12 +15,12 @@ Status: draft for the owner's review. Date reflected: 1 December 2026. Property 
 | Change | Required test |
 |---|---|
 | Bug fix | A test that fails before the fix and passes after it, on the same commit ([bug lifecycle](bug-lifecycle.md)). The PR names it. |
-| Bug fix in a parser, validator, or formatter, or in code that handles money, dates, units, or counters | Also a property test over generated inputs (Hypothesis for Python, fast-check for TypeScript) that states the invariant the bug broke, with the failing input pinned as an explicit example so it runs every time |
+| Every bug fix | Also a property test over generated inputs (Hypothesis for Python, fast-check for TypeScript) that states the invariant the bug broke, with the failing input pinned as an explicit example (`@example` in Hypothesis, the `examples` option in fast-check) so it runs every time, because the repro covers one input and the property covers its neighbours. Do not rely on a saved failure database to keep the case, since Hypothesis can drop it on an upgrade. When a bug has no input to generate (a wrong word in copy), the PR says so and names the check that guards it instead. |
 | New behaviour | Unit tests for the logic, and one test at the boundary the user or caller touches (route, function, screen) |
 | Auth, permissions, RLS | A test per role: the allowed caller succeeds, another user and an anonymous caller are refused |
 | Money, credits, limits | A concurrency test: N parallel requests against a balance of one, exactly one succeeds |
 | Webhooks | An unsigned request is refused with no state change; a replayed signed event is a no-op |
-| Migrations | Forward (and down, where it exists) on a throwaway copy; the read-back query |
+| Migrations | Forward (and down, where it exists) on a throwaway copy; the read-back query; the [access check](deploy-and-rollback.md#database-migrations) after every run, including one that stopped partway |
 | New error path | The error says what failed in words already approved, and a redaction test shows no secret in it |
 | Screen | A simulator walk (Tier 1) or device walk (Tier 2), recorded per row; anything a simulator cannot exercise is listed as cannot be simmed |
 
@@ -33,8 +33,24 @@ Status: draft for the owner's review. Date reflected: 1 December 2026. Property 
 ## Checks that test the checks
 
 - A guard script or CI check has a test that shows it still catches what it is for (feed it the bad case, assert it fails).
+- **Every test file runs.** CI lists the test files in the repo, compares them with the files the runner reported results for, and fails on any file that did not run or ran only in part, because a runner pointed at the wrong folder, a glob that misses a new directory, or a step that stops early still reports green.
+- **A broken test fails.** CI runs one canary test that is meant to fail, in its own step, and the job fails if that step passes, because a runner or wrapper that swallows failures turns every red result into green.
 - Where logic is critical (approvals, money, signatures), mutation testing: every mutant must be killed by an assertion, not by a crash.
 - Flaky tests are fixed or deleted with the owner's yes, never retried until green. A concurrency test runs several times in CI.
+
+## New-user check before each release
+
+Reviews, captures, and walks usually run on a demo account full of data, which hides the screens a new user sees first. Before each release or store build, walk the product as a brand-new account and record a pass or fail per row:
+
+| Row | What to check |
+|---|---|
+| First run | Sign-up to the first useful screen, with no data imported |
+| Empty | Every list, feed, and home screen with nothing in it: it says what to do next, never a blank screen or a spinner that never ends |
+| Loading | A slow network (throttled in the browser or the simulator's network conditioner): placeholders, no layout jump, no double submit |
+| Failure | Offline, a server error, a refused permission (camera, photos, notifications): a message in approved words and a way to retry |
+| Large text | The largest accessibility text size on iOS and Android, and 200% zoom on the web: nothing cut off or overlapping, every button reachable |
+
+A failed row is a bug like any other, with its repro and its property test. Rows a simulator cannot show go on the cannot be simmed list with an owner.
 
 ## Test data in production
 

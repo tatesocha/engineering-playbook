@@ -2,7 +2,7 @@
 
 How a change reaches production on each platform the products run on, and how it comes back out. Case study 1 covers the iOS release cut; this page covers everything else.
 
-Status: draft for the owner's review. Date reflected: 1 December 2026. Written from the practices already running in Volley, Onbrand, The Desk, and Portwell. On 11 December 2026: rule 1 corrected (it said a merge is never a deploy, which is wrong for Git-connected sites), and sections added on running a deploy by hand, checking what shipped, and feature flags.
+Status: draft for the owner's review. Date reflected: 1 December 2026. Written from the practices already running in Volley, Onbrand, The Desk, and Portwell. On 11 December 2026: rule 1 corrected (it said a merge is never a deploy, which is wrong for Git-connected sites), and sections added on running a deploy by hand, checking what shipped, and feature flags. Migration rule 8, the access check, added 21 December 2026.
 
 ## Rules for every platform
 
@@ -66,6 +66,25 @@ Replace `my-app`, the check commands, and the last line for the target. The work
 5. **Migration before code.** Code that needs a migration ships after it is applied, or behind a flag that is off.
 6. **Never edit a migration on main,** because the database has already run it.
 7. **Number against main and the production ledger,** and recheck before merge, because parallel branches pick the same next number ([merging and production](merging-and-production.md#production-writes)).
+8. **Check access after every migration, and first after one that failed.** List every table and view the migration created or changed, and check that row-level security is on, its policies exist, and the public (anonymous) role can reach nothing it should not, with a query run as that role. A migration that stopped partway is checked before it is retried or fixed, because it can leave a table created but not yet locked. Grants and row-level security are separate: a grant decides whether a role can reach a table at all, row-level security decides which rows it sees, so check both. A view runs with its owner's rights unless it was created with `security_invoker = true` (Postgres 15 and later), so check views as well as tables.
+
+```sql
+-- public tables with row-level security off
+select c.relname from pg_class c join pg_namespace n on n.oid = c.relnamespace
+where n.nspname = 'public' and c.relkind in ('r', 'p') and not c.relrowsecurity;
+
+-- public tables and views the anonymous role may read, directly or through PUBLIC
+select table_name, grantee from information_schema.role_table_grants
+where grantee in ('anon', 'PUBLIC') and privilege_type = 'SELECT' and table_schema = 'public';
+
+-- views that run with their owner's rights
+select c.relname from pg_class c join pg_namespace n on n.oid = c.relnamespace
+where n.nspname = 'public' and c.relkind = 'v'
+  and not exists (select 1 from unnest(coalesce(c.reloptions, '{}')) o
+                  where lower(o) in ('security_invoker=true', 'security_invoker=on', 'security_invoker=1', 'security_invoker=yes'));
+```
+
+The role is `anon` on Supabase; use the platform's public role elsewhere. Every row these return is either expected and written down, or fixed before anything else ships.
 
 ## Backups and restore
 
