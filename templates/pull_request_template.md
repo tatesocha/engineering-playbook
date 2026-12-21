@@ -13,7 +13,7 @@ Fixes <!-- item id, e.g. ABC-123; never TBD. The id is also in the branch name. 
 ## What changes
 
 ## How it was checked
-<!-- What ran, with counts and result. For a fix: the test that failed before and passes after, on the same commit. -->
+<!-- What ran, with counts and result. For a fix: the test that failed before and passes after, on the same commit, and the property test that pins the failing input. -->
 
 ## Still unverified
 <!-- What was not run or cannot run here (device, real account, purchase, push), and who can run it. Never listed as passed. -->
@@ -24,6 +24,7 @@ Fixes <!-- item id, e.g. ABC-123; never TBD. The id is also in the branch name. 
 - [ ] Full test suite and type check run locally: counts, skips, result.
 - [ ] Required checks green on the current head, or the failure named with a link.
 - [ ] Nothing skipped, disabled, weakened, or deleted to get green.
+- [ ] A bug fix adds a property test with the failing input pinned, or says why no input can be generated.
 - [ ] No new dependency, secret, migration, production write, or user-facing words without the owner's yes, named here.
 - [ ] Risk label left to the pipeline.
 - [ ] After merge: the tracked item moved (Done, or for a bug the status that waits for proof); moved by hand and noted if the automation did not fire.

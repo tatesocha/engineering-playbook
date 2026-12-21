@@ -54,7 +54,7 @@ flowchart TD
 
 ## Quality before and after a release
 
-**Before a release.** A bug fix counts as done only when its repro is shown failing on a build before the fix, and passing on the same build after it. A fix with no after-proof stays open. Anything the simulator cannot exercise is marked as needing a device check, and it is not counted as verified until a device run confirms it.
+**Before a release.** A bug fix counts as done only when its repro is shown failing on a build before the fix, and passing on the same build after it. A fix with no after-proof stays open. Anything the simulator cannot exercise is marked as needing a device check, and it is not counted as verified until a device run confirms it. Added 21 December 2026: the [new-user check](../practices/testing.md#new-user-check-before-each-release) runs before each cut, because a demo account full of data hides the empty, loading, failure, and large-text screens.
 
 **After a release.** Every cut gets a dated walk record. Each row gets a written pass or fail, even when it passes. Silence is not a result. Any bug found after a cut is logged against that cut.
 
