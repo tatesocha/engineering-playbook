@@ -20,7 +20,7 @@ Copy this structure. Keep it to what a fixer needs; the trace is the evidence.
 - **Impact:** <what they walk away with, one sentence>
 - **Trace:** <each hop, one line each, with the code fact that lets data through>
 - **Guards checked:** <guards looked for and where they are absent or bypassed>
-- **Proof:** attack: <exact request or test input> → <wrong result>; control: <the same with one part changed> → <right result>. Verdict: not run | proven | disproven | inconclusive (<test or live check, and when>)
+- **Proof:** attack: <exact request or test input> → <result> (should: <right result, usually refused or no effect>); control: <the same with only the part under test changed> → <result> (should: <right result>). Verdict: not run | proven | disproven | inconclusive (<test or live check, and when>)
 - **Fix:** <smallest change, with the file and the line>
 - **Test to add:** <the regression test that would fail today and pass after the fix>
 

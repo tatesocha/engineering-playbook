@@ -103,6 +103,11 @@ class SampleRunTests(unittest.TestCase):
         for line in proofs:
             self.assertIn("attack:", line)
             self.assertIn("control:", line)
+            self.assertEqual(line.count("(should:"), 2, line)
+            # The control is the harmless side: its result today is what it should be.
+            control = line.split("control:", 1)[1]
+            today, should = re.search(r"→ (.+?) \(should: (.+?)\)", control).groups()
+            self.assertTrue(should == "the same" or should == today, line)
             self.assertRegex(line, r"Verdict: (not run|proven|disproven|inconclusive)")
 
     def test_dismissal_review_accounts_for_every_retraction(self):

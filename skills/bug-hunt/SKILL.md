@@ -105,7 +105,16 @@ Ask in order. One failed answer kills the candidate; record it under Retractions
 3. **Not guarded elsewhere.** Did you search for the guard upstream and downstream: middleware and its matcher, RLS policies, schema validation, a wrapper, a database constraint? Layer order cannot be assumed from one file. Read where the guard runs relative to the sink.
 4. **Realistic privilege.** Does it need a role or secret the attacker cannot get? "An admin can do X" and "anyone with the service-role key can do X" are not findings. "A member can do what only an admin should" is.
 5. **Not intended or known.** Is it documented as intended, asserted by a test, or already tracked in an open issue? Then link it instead of reporting it.
-6. **Provable.** Can you write the failing test, or the exact request with its expected wrong response? Write the proof as an **attack beside a control**: the input that shows the bug, and a harmless input that differs only in the part under test (another user's id against the caller's own id, an unsigned webhook against a signed one, a payload against the same body without it). Its verdict is **proven** when the attack gets the wrong result and the control the right one, **disproven** when both get the same right result, and **inconclusive** when the check could not run or came back empty (an error, a timeout, no callback). Inconclusive is never a verdict of safe and never kills a candidate, because a blocked or silent check looks the same as a fixed bug. In the read-only hunt the pair is written down, not sent, and its verdict is `not run` until a test or the live check runs it. If you can show only that it is technically possible, keep it but drop one severity level.
+6. **Provable.** Can you write the failing test, or the exact request with its expected wrong response? Write the proof as an **attack beside a control**: the input that shows the bug, and a harmless input that differs only in the part under test (another user's id against the caller's own id, an unsigned webhook against a signed one, a payload against the same body without it). Write down what each side should get when the code is right. The two right results usually differ: a working check refuses the attack and serves the control. The control shows the check ran at all, so a broken control makes the attack's result unreadable.
+
+   | Control | Attack | Verdict |
+   |---|---|---|
+   | gets what it should | gets the wrong result | proven |
+   | gets what it should | is refused or has no effect, as it should | disproven |
+   | does not get what it should | any | inconclusive |
+   | could not run, or came back empty (an error, a timeout, no callback) | any | inconclusive |
+
+   Inconclusive is never a verdict of safe and never kills a candidate, because a blocked or silent check looks the same as a fixed bug. In the read-only hunt the pair is written down, not sent, and its verdict is `not run` until a test or the live check runs it. If you can show only that it is technically possible, keep it but drop one severity level.
 7. **Not on the do-not-report list** below, unless you can show the chain that makes it real.
 
 ### Phase 5: Second look at dismissals

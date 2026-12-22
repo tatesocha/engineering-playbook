@@ -90,7 +90,36 @@ class SkillStructureTests(unittest.TestCase):
         self.assertEqual(len(proof), 1)
         self.assertIn("attack:", proof[0])
         self.assertIn("control:", proof[0])
+        # Each side carries its own right result, because a working check refuses the
+        # attack and serves the control: the two right results differ.
+        self.assertEqual(proof[0].count("(should:"), 2)
         self.assertIn("Inconclusive is never a verdict of safe", skill)
+
+    def test_verdict_table_reads_the_control_first(self):
+        # The verdict table in gate question 6: a verdict about the attack is only
+        # readable when the control got what it should.
+        lines = read(SKILL_DIR, "SKILL.md").splitlines()
+        start = next(i for i, l in enumerate(lines) if l.strip() == "| Control | Attack | Verdict |")
+        rows = []
+        for line in lines[start + 2:]:
+            if not line.strip().startswith("|"):
+                break
+            rows.append([c.strip() for c in line.strip().strip("|").split("|")])
+        self.assertGreaterEqual(len(rows), 3)
+        self.assertEqual({r[2] for r in rows}, {"proven", "disproven", "inconclusive"})
+        good_control = "gets what it should"
+        for control, attack, verdict in rows:
+            if control != good_control:
+                self.assertEqual(verdict, "inconclusive", control)
+        proven = [r for r in rows if r[2] == "proven"]
+        disproven = [r for r in rows if r[2] == "disproven"]
+        self.assertEqual(len(proven), 1)
+        self.assertEqual(len(disproven), 1)
+        self.assertEqual(proven[0][0], good_control)
+        self.assertIn("wrong", proven[0][1])
+        self.assertEqual(disproven[0][0], good_control)
+        self.assertTrue("refused" in disproven[0][1] or "no effect" in disproven[0][1])
+        self.assertTrue(any("could not run" in r[0] for r in rows if r[2] == "inconclusive"))
 
     def test_hunt_stays_read_only_beside_the_live_check(self):
         skill = read(SKILL_DIR, "SKILL.md")
