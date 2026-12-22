@@ -97,6 +97,26 @@ class SampleRunTests(unittest.TestCase):
         retractions = self.report.split("## Retractions")[1].split("## Coverage")[0]
         self.assertEqual(len(re.findall(r"^### ", retractions, re.M)), retracted)
 
+    def test_every_proof_has_a_control_and_a_verdict(self):
+        proofs = re.findall(r"^- \*\*Proof:\*\* (.+)$", self.report, re.M)
+        self.assertGreater(len(proofs), 0)
+        for line in proofs:
+            self.assertIn("attack:", line)
+            self.assertIn("control:", line)
+            self.assertEqual(line.count("(should:"), 2, line)
+            # The control is the harmless side: its result today is what it should be.
+            control = line.split("control:", 1)[1]
+            today, should = re.search(r"→ (.+?) \(should: (.+?)\)", control).groups()
+            self.assertTrue(should == "the same" or should == today, line)
+            self.assertRegex(line, r"Verdict: (not run|proven|disproven|inconclusive)")
+
+    def test_dismissal_review_accounts_for_every_retraction(self):
+        retracted = int(re.search(r"(\d+) retractions", self.report).group(1))
+        m = re.search(r"Dismissal review: .*?(\d+) upheld, (\d+) narrowed, (\d+) overturned, (\d+) unresolved", self.report)
+        self.assertIsNotNone(m)
+        self.assertEqual(sum(map(int, m.groups())), retracted)
+        self.assertRegex(self.report, r"- Passes: \d+; stopped by ")
+
     def test_dependency_scan_sees_the_lockfile(self):
         r = dep_audit.audit(SAMPLE, offline=True)
         self.assertEqual(r["lockfiles"], ["package-lock.json"])
