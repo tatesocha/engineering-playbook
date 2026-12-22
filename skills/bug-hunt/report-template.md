@@ -20,7 +20,7 @@ Copy this structure. Keep it to what a fixer needs; the trace is the evidence.
 - **Impact:** <what they walk away with, one sentence>
 - **Trace:** <each hop, one line each, with the code fact that lets data through>
 - **Guards checked:** <guards looked for and where they are absent or bypassed>
-- **Proof:** <failing test sketch or exact request and the wrong response it gets>
+- **Proof:** attack: <exact request or test input> → <wrong result>; control: <the same with one part changed> → <right result>. Verdict: not run | proven | disproven | inconclusive (<test or live check, and when>)
 - **Fix:** <smallest change, with the file and the line>
 - **Test to add:** <the regression test that would fail today and pass after the fix>
 
@@ -42,6 +42,8 @@ An advisory with a reachable path is a finding above instead.>
 - Read by signal only: <areas>
 - Not read: <areas and why: generated, vendored, out of scope, time>
 - Classes with no candidates: <list>
+- Passes: <n> (first, then blind); candidates found by the first pass only, the blind pass only, and both; stopped by <two passes with no new High or Critical | spend cap | SMALL repo, one pass>
+- Dismissal review: <fresh session | same session (SMALL)>; <n> upheld, <n> narrowed, <n> overturned, <n> unresolved
 
 ## Next run
 

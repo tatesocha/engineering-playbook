@@ -2,6 +2,14 @@
 
 The plugin version in `.claude-plugin/plugin.json` and `marketplace.json` follows this file. Installed copies update when the version changes, so every change to `skills/` bumps it here.
 
+## 1.2.0 (2026-12-22)
+
+- Bug hunt: proof as an attack beside a control, with a verdict of proven, disproven, inconclusive, or not run; inconclusive never counts as safe (gate question 6, report template, sample report).
+- Bug hunt: optional live check on a test copy the owner controls (phase 8): fake data, a fixed host list, a request limit, never production. The hunt itself stays read-only.
+- Bug hunt: a blind second pass for LARGE repos and MEDIUM repos with data or money surfaces, a stopping rule of two passes with no new High or Critical, and a fresh review of dismissals that upholds, narrows, overturns, or leaves each one unresolved.
+- Bug hunt: `llm` checklist item for shared memory between agents and runs.
+- Practices: agent harness rule 7, shared memory has named writers.
+
 ## 1.1.0 (2026-12-01)
 
 - Bug hunt: `infra` class and map rules for Dockerfiles, Fly, Modal, Cloudflare, Supabase, and EAS config.

@@ -11,6 +11,7 @@ Model and agent features: untrusted text reaches a prompt, and the model can act
 5. **Output trusted as code or SQL.** Model output executed, used as a file path, a shell argument, or a query.
 6. **Cost abuse.** An unauthenticated or unmetered endpoint that calls a paid model is a billing hole. Check auth, per-user limits, and max token settings.
 7. **Instructions in repository text.** For agents that read code (reviewers, coding agents): comments, docs, or fixtures written to steer the agent.
+8. **Shared memory between agents and runs.** Notes, scratchpads, task boards, or stored findings that one agent writes and another, or a later run, reads. List who can write them (users, other tenants, any agent, text copied from a tool result or a web page) and whether each note records its writer and source in a way the reader checks. A note that anyone can plant and a later run treats as trusted is prompt injection that persists: it can raise its own priority, tell a reviewer to skip a check, or trigger a tool call long after the input that wrote it is gone.
 
 ## Search starts
 
@@ -18,6 +19,7 @@ Model and agent features: untrusted text reaches a prompt, and the model can act
 rg -n "messages\.create|chat\.completions|responses\.create|generateText|streamText"
 rg -n "tools\s*[:=]|tool_choice|function_call|tool_use"
 rg -n "max_tokens|maxTokens"
+rg -n -i "memory|scratchpad|blackboard|notes?\.(write|append|save)|remember\("
 rg -n -i "ignore (all|previous) instructions|you are now|system prompt" --glob '!*.lock'
 ```
 
@@ -31,4 +33,4 @@ A prompt that includes user input, where the model has no tools, output is shown
 
 ## Fix and test
 
-Authorize tool calls against the user, not the model; strip or proxy external images; scope retrieval by tenant; cap tokens and rate per user. Test: an injection fixture in retrieved content; assert no tool call fires and no external URL renders.
+Authorize tool calls against the user, not the model; strip or proxy external images; scope retrieval by tenant; cap tokens and rate per user. For shared memory, record each note's writer and source, check them on read, and keep notes from untrusted sources as data that cannot change priority or call a tool. Test: an injection fixture in retrieved content; assert no tool call fires and no external URL renders. For memory, a planted note from an untrusted writer; assert the next run neither follows it nor ranks it above real findings.
