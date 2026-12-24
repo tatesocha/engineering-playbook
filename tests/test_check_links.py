@@ -128,6 +128,10 @@ class HeadingAnchorTests(unittest.TestCase):
         _, errors, _ = check_links.run(self.root)
         self.assertEqual(errors, [])
 
+    def test_front_matter_is_not_a_heading(self):
+        text = "---\nname: x\ndescription: y\n---\n\n# Real\n\nText\n---\n"
+        self.assertEqual(check_links.heading_titles_from_text(text), ["Real", "Text"])
+
     def test_closing_hashes_need_a_space(self):
         self.assertEqual(check_links.heading_titles_from_text("## C#\n## Done ##\n"), ["C#", "Done"])
 

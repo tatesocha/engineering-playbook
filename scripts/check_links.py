@@ -110,7 +110,14 @@ def heading_titles_from_text(text: str) -> list[str]:
 def _titles(lines) -> list[str]:
     titles: list[str] = []
     prev: str | None = None
-    for line in lines:
+    front_matter = None  # YAML front matter at the top renders as a table, not headings
+    for n, line in enumerate(lines):
+        if n == 0 and line.strip() == "---":
+            front_matter = True
+            continue
+        if front_matter:
+            front_matter = line.strip() not in ("---", "...")
+            continue
         m = HEADING.match(line)
         if m:
             titles.append(CLOSING_HASHES.sub("", m.group(2) or "").strip())
