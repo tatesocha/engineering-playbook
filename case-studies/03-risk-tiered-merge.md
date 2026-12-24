@@ -1,6 +1,6 @@
 # Case study 3: Risk-tiered auto-merge
 
-**Date reflected:** 2 November 2026, with the 27 November 2026 update below
+**Date reflected:** 2 November 2026, with the 27 November and 24 December 2026 updates below
 **Context:** Volley. Pull requests come from people and from AI agents. Most changes are small. A few touch data, security, or money.
 
 ## Problem
@@ -41,6 +41,10 @@ Two holes were closed after a review of the workflow itself.
 2. **The classifier runs from the base branch.** A workflow triggered by `pull_request` runs the copy of itself inside the pull request, so a PR could edit the risk rules and label itself low. The classifier now runs on `pull_request_target`, which runs the base branch's copy, and it never checks out or runs PR code: it only reads the file list through the GitHub API. If the file list cannot be read, it fails and clears `risk: low` and auto-merge rather than guessing.
 
 Medium-risk changes now auto-merge only with a `sweep: clean` label and a `Proof:` line in the body; high risk never auto-merges.
+
+## Update, 24 December 2026: the merge bar is a local run
+
+The policy and flow on this page record the rule as first written. The bar for "checks pass" is now the checks run locally on the pull request's head commit, with the result quoted ([testing](../practices/testing.md#every-change), rule 3). GitHub's auto-merge, where it is on, still waits for the hosted checks the repository requires; a low-risk change whose local run passed can also be merged by an agent ([merging and production](../practices/merging-and-production.md#merging), rule 1).
 
 ## Flow
 
