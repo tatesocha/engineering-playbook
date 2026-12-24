@@ -23,6 +23,9 @@ dup
 dup-1
 dup-1-1
 dup-2
+order
+order-1
+order-2
 setext-title
 setext-second
 struck-text
