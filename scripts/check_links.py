@@ -99,9 +99,18 @@ def markdown_lines(path: str, keep_code: bool = False):
 
 def heading_titles(path: str) -> list[str]:
     """Raw Markdown text of every heading in the file, ATX (# Title) and setext (Title then ===)."""
+    return _titles(line for _, line in markdown_lines(path, keep_code=True))
+
+
+def heading_titles_from_text(text: str) -> list[str]:
+    """heading_titles for a string (fences are not handled here)."""
+    return _titles(text.splitlines())
+
+
+def _titles(lines) -> list[str]:
     titles: list[str] = []
     prev: str | None = None
-    for _, line in markdown_lines(path, keep_code=True):
+    for line in lines:
         m = HEADING.match(line)
         if m:
             titles.append(CLOSING_HASHES.sub("", m.group(2) or "").strip())

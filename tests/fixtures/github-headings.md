@@ -22,7 +22,7 @@ in `github-heading-anchors.txt` beside it. Change both together.
 
 ## Link [Text here](https://example.com) and <https://example.com/path>
 
-## Image ![alt text](x.png) after
+## Image ![alt text](../../README.md) after
 
 ## A &amp; B &lt;tag&gt; and &copy;
 
@@ -49,6 +49,12 @@ in `github-heading-anchors.txt` beside it. Change both together.
 ## Dup-1
 
 ## Dup
+
+## Order
+
+## Order-1
+
+## Order
 
 Setext title
 ============
