@@ -2,7 +2,7 @@
 
 What counts as an incident, who acts, and how it is written up.
 
-Status: draft for the owner's review. Date reflected: 1 December 2026. Severity levels and timings follow the runbook already used for Volley.
+Status: approved by the owner on 24 December 2026. Date reflected: 1 December 2026. Severity levels and timings follow a runbook already in use on one of the products.
 
 ## Severity
 

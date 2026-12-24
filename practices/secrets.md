@@ -2,7 +2,7 @@
 
 Where credentials live, how they move, how they rotate, and what to do when one leaks.
 
-Status: draft for the owner's review. Date reflected: 1 December 2026.
+Status: approved by the owner on 24 December 2026. Date reflected: 1 December 2026.
 
 ## Where they live
 

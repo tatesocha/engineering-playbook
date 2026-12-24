@@ -2,13 +2,13 @@
 
 The bar a change must clear before it is handed back, and which tests each kind of change needs.
 
-Status: draft for the owner's review. Date reflected: 1 December 2026. Property tests for fixed bugs and test data in production added 11 December 2026. On 21 December 2026: a property test for every fixed bug, checks that prove every test file ran, the new-user check, and the access check after migrations.
+Status: approved by the owner on 24 December 2026. Date reflected: 1 December 2026. Property tests for fixed bugs and test data in production added 11 December 2026. On 21 December 2026: a property test for every fixed bug, checks that prove every test file ran, the new-user check, and the access check after migrations. Rule 3, the merge bar, changed to checks passing locally on 24 December 2026.
 
 ## Every change
 
 1. **Type check and the full test suite run locally,** and the result is quoted with counts and skips.
 2. **Never skip, disable, weaken, quarantine, or delete a test to get green.** Say which test fails and why.
-3. **Required checks are green on the current head** before merge.
+3. **Before merge, the checks pass locally on the head commit** (type check, full test suite, and every guard script the repo has), and the result is quoted with the commit SHA, counts, and skips, because a pass on an earlier head says nothing about the code being merged. A hosted CI result is quoted too when one ran on that commit, but the local run is the bar.
 
 ## By kind of change
 
