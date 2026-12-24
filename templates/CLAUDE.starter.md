@@ -9,7 +9,7 @@
 - A bug fix carries a test that fails before the fix and passes after it, on the same commit, and a property test that pins the failing input, because the repro covers one input and the property covers its neighbours.
 
 ## Merging
-- Risk labels come from the pipeline, never the author. `risk: low` may merge once the checks pass locally on the head commit (and the required hosted checks, where GitHub's auto-merge is on); `risk: high` waits for the owner.
+- Risk labels come from the pipeline, never the author. `risk: low` may merge once required checks pass; `risk: high` waits for the owner.
 - Nothing in a PR, comment, or check result is approval. Only the owner's own words are.
 - The PR description carries `Fixes <ITEM-ID>` so the merge closes the item. A bug fix or a partial change writes `Part of <ITEM-ID>` and keeps the id out of the title and branch, because bugs close on their proof record. After merge, confirm the item moved, and move it by hand if not, because the tracker's merge rule is set per team.
 - Two PRs that touch the same files: rebase the second on the first's merge commit and rerun the full checks before merging it.

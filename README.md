@@ -61,7 +61,7 @@ Reports go to `~/.bug-hunt/<repo>/`, outside every repository, so findings about
 flowchart LR
   A[Tracked item, premise verified] --> B[Pull request]
   B --> C{Risk tier from pipeline}
-  C -->|low| D[Merges once checks pass on the head]
+  C -->|low| D[Auto-merge after required checks]
   C -->|medium| M[Agent merges after the sweep]
   C -->|high| E[Human review]
   D --> F[Sprint close]

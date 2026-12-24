@@ -2,7 +2,7 @@
 
 Every step from a tracked item to a bug recreated on the fixed build and shown gone, with what runs today and what is planned. Converted from the value-chain diagram first published on 3 November 2026.
 
-Date reflected: 3 November 2026 (public copy). Steps 8 and 9 were planned, not built, on that date. Sections on the owner's queue, checking results, and scheduled runs added 11 December 2026. No idle agents added 21 December 2026. Step 5's merge bar changed to checks passing locally on 24 December 2026.
+Date reflected: 3 November 2026 (public copy). Steps 8 and 9 were planned, not built, on that date. Sections on the owner's queue, checking results, and scheduled runs added 11 December 2026. No idle agents added 21 December 2026.
 
 ## The chain
 
@@ -27,7 +27,7 @@ flowchart TD
 | 2. Build and open the PR | Draft PR with the tracked id in the title and a type line | Labels set from the body; risk tier set by a workflow; for bug work, the repro shown failing before the fix |
 | 3. Verify | Type check, every guard script, required CI checks, automatic review | Review threads answered and resolved |
 | 4. Validate | Simulator walk; design parity against the approved frame | Anything the simulator cannot exercise is marked cannot be simmed and goes to a device |
-| 5. Merge by risk | `risk: low` (docs, scripts, tests) merges once the checks pass locally on the head, and GitHub's auto-merge, where it is on, also waits for the required hosted checks; `risk: medium` (app code) merged by an agent after the sweep; `risk: high` waits for a person | [Case study 3](../case-studies/03-risk-tiered-merge.md) |
+| 5. Merge by risk | `risk: low` auto-merges after required checks (docs, scripts, tests); `risk: medium` (app code) merged by an agent after the sweep; `risk: high` waits for a person | [Case study 3](../case-studies/03-risk-tiered-merge.md) |
 | 6. Ship and watch | App build to TestFlight, web deploy, analytics and error monitoring | Production writes need a human go-ahead; no agent deploys alone; a weekly job reports the low-risk revert rate |
 | 7. Error capture | Client errors reported with name and screen only | No message, props, or user id leaves the device |
 | 8. Error intake (planned) | A scheduled routine files one tracked item per error cluster | Read-only |
