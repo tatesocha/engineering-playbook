@@ -2,7 +2,7 @@
 
 How packages and paid services are added, kept current, and checked.
 
-Status: draft for the owner's review. Date reflected: 1 December 2026. Paid services section added 11 December 2026.
+Status: approved by the owner on 24 December 2026. Date reflected: 1 December 2026. Paid services section added 11 December 2026.
 
 ## Adding one
 

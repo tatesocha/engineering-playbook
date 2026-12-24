@@ -2,7 +2,7 @@
 
 How a change reaches production on each platform the products run on, and how it comes back out. Case study 1 covers the iOS release cut; this page covers everything else.
 
-Status: draft for the owner's review. Date reflected: 1 December 2026. Written from the practices already running in Volley, Onbrand, The Desk, and Portwell. On 11 December 2026: rule 1 corrected (it said a merge is never a deploy, which is wrong for Git-connected sites), and sections added on running a deploy by hand, checking what shipped, and feature flags. Migration rule 8, the access check, added 21 December 2026.
+Status: approved by the owner on 24 December 2026. Date reflected: 1 December 2026. Written from the practices already running on four products. On 11 December 2026: rule 1 corrected (it said a merge is never a deploy, which is wrong for Git-connected sites), and sections added on running a deploy by hand, checking what shipped, and feature flags. Migration rule 8, the access check, added 21 December 2026.
 
 ## Rules for every platform
 
