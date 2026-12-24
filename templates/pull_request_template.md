@@ -22,7 +22,7 @@ Fixes <!-- item id, e.g. ABC-123; never TBD. The id is also in the branch name. 
 - [ ] Standard written before starting; premise verified and quoted.
 - [ ] One outcome, under 400 changed lines (or the reason it could not be split).
 - [ ] Full test suite and type check run locally: counts, skips, result.
-- [ ] Required checks green on the current head, or the failure named with a link.
+- [ ] That local run is on the head commit, with its SHA quoted; a hosted CI result is quoted too when one ran on that commit.
 - [ ] Nothing skipped, disabled, weakened, or deleted to get green.
 - [ ] A bug fix adds a property test with the failing input pinned, or says why no input can be generated.
 - [ ] No new dependency, secret, migration, production write, or user-facing words without the owner's yes, named here.

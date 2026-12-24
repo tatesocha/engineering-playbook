@@ -1,6 +1,6 @@
 # Case study 2: A proof gate for work handed between people and agents
 
-**Date reflected:** 2 November 2026
+**Date reflected:** 2 November 2026. The pull request checklist's checks line changed to a local run on 24 December 2026.
 **Context:** Volley. Work is done by a mix of people and AI agents. Each agent has a role and an owner. Results come back to a single decision maker.
 
 ## Problem
@@ -28,7 +28,7 @@ Checklists exist for a pull request, a design frame, a task item, a device or op
 - [ ] Assignee and reviewer set.
 - [ ] "How it was checked" names what ran, and what is still unverified.
 - [ ] Premise verified and quoted in "Why".
-- [ ] Required checks green, or the failure named with a link.
+- [ ] Checks pass locally on the head commit, with the result quoted ([testing](../practices/testing.md#every-change), rule 3).
 - [ ] Nothing skipped, disabled, or quarantined to get green.
 
 ## Flow
