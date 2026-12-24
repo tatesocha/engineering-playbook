@@ -2,7 +2,7 @@
 
 How to write the standing instruction file an agent reads at the start of every session (`CLAUDE.md` in Claude Code, `AGENTS.md` for Codex and most other agents), and what belongs in a hook, a permission rule, or a skill instead.
 
-Date reflected: 11 November 2026. Enforcement section added 1 December 2026.
+Date reflected: 11 November 2026. Enforcement section added 1 December 2026. Merging example changed to checks passing locally on 24 December 2026.
 
 ## Why it exists
 
@@ -60,7 +60,7 @@ Only what an agent would otherwise get wrong:
 - Never skip or disable a test to get green. Say which test fails and why.
 
 ## Merging
-- risk: low merges once required checks pass. Do not ask again for each one.
+- risk: low merges once the checks pass locally on its head commit. Do not ask again for each one.
 - Anything that touches the database schema waits for the owner's typed approval.
 
 ## Done means
