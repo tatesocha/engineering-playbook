@@ -38,6 +38,18 @@ Status: approved by the owner on 24 December 2026. Date reflected: 1 December 20
 - Where logic is critical (approvals, money, signatures), mutation testing: every mutant must be killed by an assertion, not by a crash.
 - Flaky tests are fixed or deleted with the owner's yes, never retried until green. A concurrency test runs several times in CI.
 
+## Frozen evaluation evidence
+
+A green test runner does not establish that an evaluator saw the intended cases. Before a comparison or release gate, freeze a [case manifest](../templates/evaluation-manifest.json): named case IDs and input digests, explicit train/holdout membership, independent expected labels, grader author and exact grader version. Record the manifest's SHA-256 outside the evaluation run before grading; never regenerate it from the observed results. The holdout stays unseen during tuning; each input digest is unique across the entire manifest, including within a split. This schema has no independently frozen trial identity; duplicate inputs under different IDs would inflate the denominator or allow contradictory labels. A label author must differ from the grader author; a recorded identity is a declaration, not independent authentication.
+
+Read the actual result through [the validator](../scripts/validate_evaluation.py), passing the previously recorded manifest SHA-256. Result JSON uses the manifest schema version, evaluation ID, grader and manifest digest; case rows carry ID, input digest, status (`graded`, `held`, `error`, `skipped`) and actual label (null when ungraded). Replay rows carry ID, minimized input digest and status; mutation rows carry ID and outcome. See the [synthetic receipt fixture](../tests/test_validate_evaluation.py) for the exact field names. It reports exact train and holdout denominators, correct, incorrect, held, errors and skipped; no missing/extra/duplicate case ID, wrong input digest or grader version can be treated as complete. Legitimate expected business dispositions (including a decision to hold) are labels; an ungraded case is different. Structural or incomplete evidence returns HOLD and a nonzero exit; wrong labels also return HOLD. A complete receipt only validates declared evidence, not execution, the correctness of labels or readiness to release.
+
+For a generated counterexample, keep the minimized input digest and stable replay reference with the frozen case ID; a replay receipt must return the exact pinned input and pass. Retain the original fail-first pinned example in the product's tests. For a mutation run, freeze the expected mutant IDs and report outcomes separately: killed by assertion, survived, crash, timeout, invalid, or not run. Only assertion kills satisfy the critical-logic mutation bar above. Empty mutation or replay lists mean explicitly not run/not applicable, never proof of coverage. The validator does not execute the grader, test commands or mutants.
+
+```bash
+python3 -I scripts/validate_evaluation.py manifest.json results.json --expected-manifest-sha256 "$FROZEN_MANIFEST_SHA256"
+```
+
 ## New-user check before each release
 
 Reviews, captures, and walks usually run on a demo account full of data, which hides the screens a new user sees first. Before each release or store build, walk the product as a brand-new account and record a pass or fail per row:

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "scope": "local_synthetic",
+  "owner_ref": "owner-placeholder",
+  "next_gate_ref": "next-gate-placeholder",
+  "planned_at": null,
+  "checked_at": null,
+  "window_start": null,
+  "window_end": null,
+  "expected_release": null,
+  "observed_release": null,
+  "expected_environment": null,
+  "observed_environment": null,
+  "release_evidence_ref": null,
+  "expected": [
+    {
+      "id": "completion",
+      "metric": "completion-ratio",
+      "unit": "ratio",
+      "operator": "ge",
+      "threshold": 0.95,
+      "min_samples": 20,
+      "max_age_seconds": 300,
+      "max_delay_seconds": 60,
+      "control_expected_result": "detected"
+    }
+  ],
+  "observed": [
+    {
+      "id": "completion",
+      "metric": "completion-ratio",
+      "unit": "ratio",
+      "release": null,
+      "environment": null,
+      "value": null,
+      "numerator": null,
+      "samples": null,
+      "observed_at": null,
+      "recorded_at": null,
+      "evidence_ref": null
+    }
+  ],
+  "controls": [
+    {
+      "id": "completion",
+      "scope": "local_synthetic",
+      "expected_result": "detected",
+      "result": null,
+      "release": null,
+      "observed_at": null,
+      "evidence_ref": null
+    }
+  ]
+}

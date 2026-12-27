@@ -13,6 +13,12 @@ Status: approved by the owner on 24 December 2026. Date reflected: 1 December 20
 5. **Pin the deploy tool.** `wrangler`, `flyctl`, the Supabase CLI, and `modal` run at a pinned version, so a deploy today behaves like the last one.
 6. **Record it.** Each production deploy leaves a line somewhere durable: what, which commit, who approved, when, and the probe result.
 
+## Compatibility before promotion
+
+- Where rolling deploys or independent releases can mix versions, require the old/new contract matrix and version-pair evidence before promotion. See [contract testing and dependency compatibility](contract-testing.md).
+- Rehearse restart, mixed-version operation and the written way back on isolated real dependencies with fictional data when persistence or protocol behavior matters. Verify the running artifact identity and independently read back the expected durable outcome; a passing mock is not proof of the dependency.
+- Record which pair and transition ran, the exact artifact/runtime and dependency version observed, the evidence and the remaining HOLDs. Use the [version-pair evidence receipt](../templates/version-pair-evidence.md). A not-run live/provider/hosted check stays not run. A rehearsed rollback does not itself authorize a production rollback or undo a migration.
+
 ## By platform
 
 | Platform | Deploy | Way back | Notes |
