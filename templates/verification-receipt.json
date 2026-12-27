@@ -1,0 +1,83 @@
+{
+  "schema": "verification-receipt/v1",
+  "plan": {
+    "revision": "0000000000000000000000000000000000000000",
+    "artifact_sha256": null,
+    "max_age_seconds": 86400,
+    "independent_review_required": true,
+    "checks": [
+      {
+        "id": "local-unit-tests",
+        "boundary": "LOCAL",
+        "required": true,
+        "items": [
+          "replace-with-exact-test-id"
+        ],
+        "negative_control_id": "replace-with-exact-intentional-failure-id",
+        "negative_control_expected_exit": 1,
+        "runtime": {
+          "interpreter": "replace-with-actual-interpreter-or-tool",
+          "interpreter_version": "replace-with-exact-version",
+          "os": "replace-with-os-name",
+          "os_version": "replace-with-os-version",
+          "architecture": "replace-with-architecture",
+          "dependency_lock_sha256": null,
+          "lock_not_applicable_reason": "Unfilled template; replace with lock digest or justified exclusion.",
+          "invocation_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      {
+        "id": "hosted-tests",
+        "boundary": "HOSTED_CI",
+        "required": false,
+        "items": [
+          "replace-with-exact-workflow-job-step-id"
+        ],
+        "negative_control_id": null,
+        "negative_control_expected_exit": null,
+        "runtime": {
+          "interpreter": "replace-with-actual-interpreter-or-tool",
+          "interpreter_version": "replace-with-exact-version",
+          "os": "replace-with-os-name",
+          "os_version": "replace-with-os-version",
+          "architecture": "replace-with-architecture",
+          "dependency_lock_sha256": null,
+          "lock_not_applicable_reason": "Unfilled template; replace with lock digest or justified exclusion.",
+          "invocation_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    ]
+  },
+  "author": "replace-with-author-id",
+  "results": [
+    {
+      "id": "local-unit-tests",
+      "boundary": "LOCAL",
+      "revision": "0000000000000000000000000000000000000000",
+      "artifact_sha256": null,
+      "outcome": "NOT_RUN",
+      "items": [],
+      "execution_id": null,
+      "runtime": null,
+      "observed_at": null,
+      "evidence_sha256": null,
+      "negative_control": null,
+      "reason": "Unfilled template; no evidence recorded."
+    },
+    {
+      "id": "hosted-tests",
+      "boundary": "HOSTED_CI",
+      "revision": "0000000000000000000000000000000000000000",
+      "artifact_sha256": null,
+      "outcome": "NOT_RUN",
+      "items": [],
+      "execution_id": null,
+      "runtime": null,
+      "observed_at": null,
+      "evidence_sha256": null,
+      "negative_control": null,
+      "reason": "Unfilled template; no evidence recorded."
+    }
+  ],
+  "review": null
+}

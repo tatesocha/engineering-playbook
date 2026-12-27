@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "id": "example-worker",
+      "purpose": "Fictional example: processes a queued job",
+      "owner": "Example operations team",
+      "source": {
+        "repository": "example.invalid/example-worker",
+        "path": "src/worker",
+        "revision": "1111111111111111111111111111111111111111"
+      },
+      "build": {
+        "status": "unobserved",
+        "source_revision": null,
+        "artifact_ref": null,
+        "evidence_ref": null,
+        "observed_at": null,
+        "hold": "No build receipt supplied"
+      },
+      "runtimes": [
+        {
+          "environment": "preview",
+          "status": "unobserved",
+          "source_revision": null,
+          "artifact_ref": null,
+          "runtime_ref": null,
+          "evidence_ref": null,
+          "observed_at": null,
+          "hold": "No runtime readback supplied"
+        }
+      ],
+      "dependencies": []
+    }
+  ],
+  "decisions": [
+    {
+      "id": "ADR-EXAMPLE-001",
+      "component": "example-worker",
+      "record_ref": "decisions/example-001.md",
+      "status": "proposed",
+      "supersedes": []
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-EXAMPLE-001",
+      "component": "example-worker",
+      "requirement": "A job has one recorded outcome",
+      "acceptance": "Repeated handling leaves a single outcome record",
+      "decision_ids": ["ADR-EXAMPLE-001"],
+      "required_scopes": ["local", "runtime"],
+      "status": "hold",
+      "hold": "No tests or actual runtime evidence supplied",
+      "tests": [
+        {
+          "test_ref": "tests/example_worker_test.py::test_repeated_job",
+          "scope": "local",
+          "result": "not_run",
+          "evidence_ref": null,
+          "source_revision": null,
+          "artifact_ref": null,
+          "environment": null,
+          "runtime_ref": null,
+          "observed_at": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "engineering.checkpoint-ledger/v1",
+  "work_id": "EXAMPLE-123",
+  "checkpoints": [
+    {
+      "checkpoint_id": "cp1",
+      "supersedes": null,
+      "owner_id": "owner_demo",
+      "source_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "input_evidence_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "created_at": "2030-01-01T00:00:00Z",
+      "expires_at": "2030-01-02T00:00:00Z",
+      "state": "BLOCKED",
+      "next_step_code": "review",
+      "blocker_code": "awaiting_sample",
+      "evidence_refs": ["evidence_demo"],
+      "prior_approval_refs": []
+    },
+    {
+      "checkpoint_id": "cp2",
+      "supersedes": "cp1",
+      "owner_id": "owner_demo",
+      "source_revision": "cccccccccccccccccccccccccccccccccccccccc",
+      "input_evidence_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "created_at": "2030-01-01T01:00:00Z",
+      "expires_at": "2030-01-02T01:00:00Z",
+      "state": "READY",
+      "next_step_code": "recheck_sources",
+      "blocker_code": null,
+      "evidence_refs": ["evidence_demo2"],
+      "prior_approval_refs": ["historical_approval_demo"]
+    }
+  ]
+}

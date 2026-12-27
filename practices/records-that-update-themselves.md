@@ -107,6 +107,10 @@ An empty result means everything merged is live on that environment. The owner's
 - Any message to a person outside the team, because it speaks for the business.
 - The decision to apply a migration, deploy, or turn a flag on. That decision belongs to the owner, or to a standing approval the owner gave for that class of change ([merging and production](merging-and-production.md#production-writes), [deploy and rollback](deploy-and-rollback.md#rules-for-every-platform)). The records update after it.
 
+## Transfer and supersession checks
+
+Trigger: owner handoff, material evidence/source revision change, explicit blocker resolution, or expiry. Mechanism: append a new linked checkpoint and update the current record's authoritative pointer/digest in the same tracked step. Do not rewrite or silently replace the old row. Check: read current tracker owner and latest ledger pointer, compare source/evidence identities, confirm old record cannot be reused, and publish only the hold reason or context-only result. An expired or superseded row remains history. If the authoritative pointer cannot be verified, fail HOLD. A checkpoint cannot mark a bug Done, approve a merge, send a message or authorize a deploy; those gates remain separate.
+
 ## Related
 
 - [Labels and triage](labels-and-triage.md): where the item id comes from.

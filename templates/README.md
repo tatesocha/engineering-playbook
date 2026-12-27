@@ -11,4 +11,17 @@ Copy these into a product repository. Each one puts a playbook rule where the wo
 | [postmortem.md](postmortem.md) | `docs/incidents/YYYY-MM-DD-<slug>.md` | The write-up the [incident guide](../practices/incidents.md) asks for |
 | [dependabot.yml](dependabot.yml) | `.github/dependabot.yml` | The update cadence in [dependencies](../practices/dependencies.md) |
 
-Replace every `<...>` and delete lines that do not apply. A template line nobody fills in is a checklist line nobody checks.
+For the text templates above, replace every `<...>` and delete lines that do not apply. Keep strict JSON fields intact; use documented null or HOLD values. A template line nobody fills in is a checklist line nobody checks.
+
+## Portable evidence records
+
+| Template | Purpose |
+|---|---|
+| [verification-receipt.json](verification-receipt.json) | Frozen expected test inventory and boundary-specific execution evidence |
+| [checkpoint-ledger.json](checkpoint-ledger.json) | Metadata-only cross-tool owner, source and blocker handoff |
+| [evaluation-manifest.json](evaluation-manifest.json) | Frozen split, case IDs, labels, scorer and replay/mutation inventory |
+| [version-pair-evidence.md](version-pair-evidence.md) | Compatibility, actual readback, restart and rollback evidence |
+| [operational-evidence.json](operational-evidence.json) | Predeclared thresholds, expected observations and isolated controls |
+| [component-catalog.json](component-catalog.json) | Owner, source/build/runtime and requirement-to-test trace |
+
+See the [shared evidence contract](../practices/evidence-contract.md). These templates are fictional or intentionally incomplete; a structural pass is not actual execution or a release authorization.

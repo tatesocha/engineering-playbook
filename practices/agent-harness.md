@@ -23,6 +23,10 @@ Status: design decisions, not yet proven in use. Date reflected: 21 December 202
 - [Pentest Swarm AI: hardening the swarm against memory injection](https://github.com/Armur-Ai/Pentest-Swarm-AI/blob/main/docs/security/swarm-hardening.md) (AGPL-3.0, read for ideas only): planted findings in shared agent memory, per-write signatures, and the follow-up to require them on every write.
 - [Thoughtworks Technology Radar: unattended overnight agentic builds](https://www.thoughtworks.com/radar/techniques/unattended-overnight-agentic-builds) (Trial): the sandbox, spec, and tested validation harness it requires first.
 
+## Cross-tool checkpoint contract
+
+Use [checkpoint-ledger.json](../templates/checkpoint-ledger.json) and [check_checkpoint_ledger.py](../scripts/check_checkpoint_ledger.py) as an optional standard-library reference. The metadata-only ledger uses opaque IDs and fingerprints, never prompts, outputs, credentials, file contents, customer details, or approval text; actual evidence stays in its authorized system. A prior approval reference is historical only. The validator checks a byte-pinned latest ledger, chain, expected work/owner/current revision/input digest, UTC freshness and resumable state. It always returns authorization NONE and effects NONE. HANDOFF_CONTEXT_ONLY means the ledger can guide a review, not that the owner, source or authorization was independently authenticated. Caller must obtain ledger digest and expected identity from the authorized current record; a hash calculated from a stale file proves only its bytes. A fork or unavailable latest record stays HOLD; do not self-select a winner. No external access or automatic dispatch.
+
 ## Related
 
 - [Agent workflow](agent-workflow.md): the steps these rules sit around, the owner's queue, and scheduled runs.

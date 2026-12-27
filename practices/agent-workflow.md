@@ -76,6 +76,10 @@ A finished or blocked thread that waits for someone to notice it spends hours do
 4. **The roll call looks for idle threads, not only crashed ones.** A thread with nothing in progress while ready items are queued is started on the next one, the same as a dropped session is restarted.
 5. **Every report ends with three lines:** on now, next, blocked.
 
+## Portable checkpoints and handoffs
+
+A thread changing tools, hosts or agents writes a checkpoint to the item's authoritative private record before moving on. A checkpoint names the work ID, accountable owner, exact source revision, hash of the evidence/input manifest, evidence references, state, next step, blocker, creation and expiry. Keep one ordered ledger; append a successor linked to the previous ID, never overwrite a prior decision. Recheck the authoritative latest ledger, work owner and source/input identity before resuming. A stale, changed, ambiguous, blocked or completed checkpoint does not dispatch work. Recheck blockers at the truth source; do not invent progress. A handoff is context, never permission: re-read the current approval rule, and obtain any approval required for the exact intended action and current source. Old approvals cannot follow a changed source or scope. Example: a planned deploy at commit A cannot authorize commit B. For multiple agents, the tracker assigns one accountable owner per item and transfers that owner explicitly; a ledger does not claim a lock or release it.
+
 ## Related
 
 - [Bug lifecycle](bug-lifecycle.md): the proof record steps 2 and 10 produce.

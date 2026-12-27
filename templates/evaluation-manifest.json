@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "evaluation_id": "illustrative-sample-v1",
+  "grader": {"author": "example-grader", "version": "grader-v1"},
+  "cases": [
+    {"id": "train-001", "split": "train", "input_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "expected": "accept", "label_author": "example-reviewer"},
+    {"id": "holdout-001", "split": "holdout", "input_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "expected": "hold", "label_author": "example-reviewer"}
+  ],
+  "property_replays": [
+    {"id": "replay-001", "case_id": "holdout-001", "minimized_input_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "replay_ref": "tests/test_example.py::test_pinned_case"}
+  ],
+  "mutants": ["mutant-001"]
+}
