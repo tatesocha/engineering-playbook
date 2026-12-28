@@ -52,6 +52,22 @@ For a generated counterexample, keep the minimized input digest and stable repla
 python3 -I scripts/validate_evaluation.py manifest.json results.json --expected-manifest-sha256 "$FROZEN_MANIFEST_SHA256"
 ```
 
+### Calibrate a proxy against the intended outcome
+
+A judge score, human preference, and an independently verified outcome answer different questions. Before using a model judge for triage or comparison, freeze the rubric, eligible cases, policy/model and grader versions, label sources, disagreement procedure, target population, calibration/untouched holdout and decision thresholds. Prefer deterministic outcome evidence wherever the criterion is observable. For a subjective criterion, have independent reviewers label results blind to the candidate and judge; reconcile disagreements or leave them unresolved. A deterministic critical contract failure is a failure regardless of any subjective quality score.
+
+Tune the proxy on calibration cases only; audit it on the holdout against the independent labels or oracle. Report the confusion matrix (for binary dispositions), false-accept and false-reject rates with their respective actual-negative and actual-positive denominators, missing/abstained labels, coverage and appropriate uncertainty; inspect important predeclared slices and paired policy differences. A score is not calibrated confidence merely because the model reports it. Recheck calibration when the candidate, grader, population or context changes. If a ranking depends on a fragile threshold, the audit lacks coverage, the calibrated relationship does not transfer, or required oracle evidence is unavailable, the comparison stays HOLD. The proxy may support limited review triage; it cannot supply a contract receipt, owner's approval or release authority.
+
+Synthetic check: of 20 independently labeled outcomes, a judge accepts 8 valid and 2 invalid, rejects 9 invalid and 1 valid. Accuracy is 17/20; false accept is 2/11, false reject 1/9, coverage 20/20. If one false accept is critical, the proposed decision gate fails despite 85% accuracy. If another eligible outcome has no label, disclose 20/21 coverage; do not silently shrink the sample. Adapted as a practice from [Causal Judge Evaluation](https://arxiv.org/abs/2512.11150), not an implementation of its estimator or its published experimental results.
+
+### Repeated-trial reliability
+
+For a nondeterministic task comparison, predeclare tasks, k trials per task, eligibility, reset/environment state, input and criterion, separate trial identity, model/grader revisions and retry policy before collecting results. Each task uses the same starting condition and acceptance criterion across its trials; preserve equivalent conditions across arms. Keep a task × trial receipt with all planned rows, including failed, held, missing or not-run rows. The existing unique-input manifest above deliberately does **not** express repeated-trial identity; do not duplicate cases in it, revise it after observing runs or treat a green retry as a pass. Keep this separate receipt in the existing authorized evidence record.
+
+Report pooled per-trial verified success (successes over planned trials), complete-trial coverage, and empirical all-k reliability (tasks with all k independent outcome checks passed over all planned tasks). “At least one success” is a different measure. A missing or unverified required trial prevents claiming a complete comparison; known passes over planned rows can be labeled a conservative observed lower bound. Report tasks and trials, not just a percentage; choose an uncertainty method respecting tasks as the sampling unit and any shared conditions or dependencies. Do not assume independent trials or compute all-k as a pooled rate raised to k.
+
+Synthetic check: three tasks with three trials each return P/P/P, P/P/F and P/F/F. Pooled success is 6/9, observed all-3 is 1/3, and at-least-one is 3/3, where P is independently verified pass and F is fail. Change one P to missing: coverage is 8/9; the completeness gate is HOLD, not an improved score. Inspired by the repeated-trial reliability metric in [τ-bench](https://arxiv.org/abs/2406.12045); this is the observed task-wise measure, not an assertion of trial independence or a reproduction of its benchmark.
+
 ## New-user check before each release
 
 Reviews, captures, and walks usually run on a demo account full of data, which hides the screens a new user sees first. Before each release or store build, walk the product as a brand-new account and record a pass or fail per row:
