@@ -1,0 +1,42 @@
+{
+  "plan": {
+    "schema_version": 1,
+    "scope": "local_synthetic",
+    "owner_ref": "example-owner",
+    "purpose_ref": "example-decision",
+    "source_revision": null,
+    "source_ref": null,
+    "cut_utc": null,
+    "planned_at_utc": null,
+    "rows": [
+      {
+        "id": "example-fixed-trial-cohort",
+        "unit": "person_first_trial",
+        "window_start_utc": null,
+        "window_end_utc": null,
+        "maturity_age_seconds": null,
+        "minimum_mature": null,
+        "transaction_source": "subscription_ledger"
+      }
+    ]
+  },
+  "collected_at_utc": null,
+  "rows": [
+    {
+      "id": "example-fixed-trial-cohort",
+      "cut_utc": null,
+      "mature_before_utc": null,
+      "enrolled": null,
+      "immature": null,
+      "mature": null,
+      "paid": null,
+      "unpaid": null,
+      "billing_retry": null,
+      "unknown": null,
+      "cohort_source_units": null,
+      "transaction_paid_mature_units": null,
+      "cohort_receipt_ref": null,
+      "transaction_receipt_ref": null
+    }
+  ]
+}
