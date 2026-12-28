@@ -1,0 +1,65 @@
+# Product and subscription analytics
+
+An analysis should support a decision, not make a change. Use this practice for an explicitly requested product or subscription review, funnel diagnosis or price-test assessment, not for design defaults, automatic instrumentation, scheduled collection or marketing research. The [evidence contract](evidence-contract.md), [testing](testing.md), and [operational evidence](operational-evidence.md) still govern engineering and release evidence. Editorial research and public distribution belong in the content-research playbook, not this practice.
+
+## 1. Freeze the questions, sources and cut
+
+Start from the product's tracked decision and prior notes. Record the exact question, accountable decision owner, analysis scope, data sources and schema/definition revisions, UTC cut, analysis plan freeze time, time budget and next gate. Declare units, eligibility, windows, exclusions, segmentation, disappearance/missingness rules, minimum samples, effect of interest and statistical method before extraction. Use one half-open event interval ending at the UTC cut; the availability/ingestion boundary also needs an explicitly recorded snapshot or watermark. A report of historical events loaded later is a different cut of evidence, not a silent correction. Compare release, price, offer, experiment, attribution and event-schema breaks explicitly.
+
+Read access must be separately authorized for the exact project/sources and scope. Use existing owner-controlled read-only exports or verified read-only access; this practice never connects to a provider, creates a credential, turns analytics on, emits events, changes paywall settings or reads another project's data. No raw customer records, persistent person/device IDs, names, emails, locations more precise than authorized broad aggregates, free text, billing payloads or credentials in this repo, prompts, logs or issue attachments. Keep any necessary permitted linkage inside the authorized source; export only approved aggregates, with small-cell suppression and documented retention. No customer cross-project joining. An opaque reference is not a permission or a guarantee of anonymity.
+
+## 2. Audit what each source actually measures
+
+| Question | Source of record | Boundary |
+| --- | --- | --- |
+| Did somebody encounter a product surface or reach activation? | Versioned product event contract and actual event call site | A UI trigger is not a completed business outcome. Count eligible distinct units and distinguish repeated impressions. |
+| Was a trial started, charged, renewed, reversed or refunded? | Authorized transaction/subscription ledger or verified server-side store receipt | A checkout click, client purchase callback or local displayed price is not final money. |
+| What is the product's current price, offer, billing or store setting? | Current primary vendor documentation plus separately authorized observed configuration | No historical default, remembered fee or blog quote proves current settings. |
+| Did a test arm cause a change? | Predeclared assignment and exposure records, mature comparable outcome receipt | An observed segment association or later assignment is not randomized proof. |
+
+Check event meaning in the code at the actual emitting location and deployed version. Record trigger, deduplication key semantics, time field, ingestion latency, environment, missing clients, instrumentation gaps and identity merge policy. Distinguish person, account, device, eligible trial, impression, session and transaction; no conversion denominator may swap during analysis. Reconcile source totals at the same cut, timezone, currency, unit, scope and exclusions. Separate irreversible charges, reversals/refunds, pending payments and unknown states. A count discrepancy is a data-quality finding, not a conversion failure. Halt the affected metric until reconciled or explicitly mark it unsupported.
+
+## 3. Count mature opportunities, not invisible failures
+
+For each rate show numerator, eligible denominator, unit, cohort start/end, cut, maturity rule and coverage. Define event sequence/time ordering: e.g., first eligible exposure followed by attributed first successful charge within a fixed observable horizon. Include the non-converting eligible units, not only successful transactions. Exclude internal/test/sandbox traffic using the product's authorized rule. Never silently drop unknown outcomes; report missingness and unresolved counts separately.
+
+For trials, define maturation from the applicable scheduled expiry and reporting delay verified for the source and plan; never hard-code one universal trial length or store grace period. If durations vary, use expiry-aware cohort logic in the authorized source, or separate fixed-duration strata. Treat an immature trial as right censored even if some early conversions are already observed. Within mature trials, separate confirmed paid, confirmed unpaid, billing retry and unknown. Distinguish canceling auto-renew from access ending and from financial charge/refund. Keep pending and retry units unresolved, not converted or failed by assumption.
+
+For a fixed-duration cohort, let N be all eligible units, M mature, I immature, P paid, U confirmed unpaid, R retry, X unknown. N=M+I and M=P+U+R+X. Show P/M and unresolved fraction (R+X)/M, not P/N or P/(P+U) unless explicitly labeled as a different question. Where no mature units exist, the rate is not available. For unresolved mature units, P/M to (P+R+X)/M is an arithmetic identification range, **not a confidence interval** or a prediction. The narrower resolved-only rate may select for faster billing outcomes.
+
+For renewal, retention, attribution and money per install/viewer, use the same observation horizon across cohorts and equivalent eligibility. Identify censoring, delayed receipts, incomplete backfill, baseline breaks and excluded units. Do not extrapolate young cohorts into a mature-rate claim. Where a survival estimator is appropriate, specify assumptions, risk set, censoring discipline and uncertainty before using it; no default estimator is imposed by this playbook.
+
+## 4. Compare fairly and state how uncertain the result is
+
+Segment by meaningful, approved strata (platform, plan, placement, cohort period, attribution source, broad region) only when sample size and privacy permit. Retain an unknown bucket. Show total and within-stratum counts; an overall rate may differ because the mix of users or plans changed. Compare matched horizons, then optionally standardize each arm's stratum-specific rates to one predeclared reference mix. If required cells are sparse, absent or suppressed, do not impute them silently or claim mix-adjusted superiority. Label estimates and assumptions, show actual n, effect size and appropriate uncertainty interval; choose an inferential method compatible with the unit and repeated observations, not an arbitrary numeric cutoff. Multiple segment comparisons are exploratory unless predeclared. A rate difference, observed sequence or model association is not causality.
+
+Report gross transaction amount and net proceeds separately, with currency, refunds, fees, settlement definition, cut and authoritative receipt. Exchange-rate assumptions and effective dates are explicit; never replace actual net proceeds with an assumed fee. Forecasts use transparent low/base/high cases with separate realized and projected amounts. A small denominator, immature cohort, unresolved billing, data disagreement, incompatible comparison or uncertain assignment yields insufficient evidence, not a winner.
+
+## 5. Price and paywall tests
+
+Before observation, independently record the eligible unit, assignment mechanism, control and challenger, test windows, primary decision outcome (for example, mature net proceeds per eligible assigned viewer over a declared horizon), minimum meaningful effect, decision rule, sample plan, guardrails, stopping rule and permitted segmentation. Record actual assignment coverage, sample-ratio or mix imbalance, contamination, missing exposure, crossover, concurrent changes and inclusion/exclusion rules. Assignment and analysis population (intent-to-treat versus exposed-only) must be named. Exposed-only outcomes can be selection-biased; do not replace intent-to-treat after seeing results.
+
+Compare net proceeds per eligible unit including zero-paying units, refunded amounts and unresolved outcomes separately. Trial starts are a diagnostic, not a money conclusion. Show plan mix, trial maturity, paid rates and uncertainty. If renewals are not yet observed on the chosen horizon, provide only explicitly labeled hypothetical scenario sensitivity; never call projected proceeds observed. A break-even conversion value may be a useful sensitivity, not a claim the result is statistically established. Require an appropriate uncertainty analysis under the frozen design and inform the reader when inference is underpowered, mismatched or confounded. Do not infer a decision from one anecdote, a single test arm or a favorable point estimate.
+
+A recommendation may identify the next experiment or the evidence needed. It cannot publish, change prices, offers, tests, subscriptions, billing, access, stock or store settings. Actual changes need separate approval, current official platform guidance and engineering release gates. No platform-specific numeric benchmarks, fees, maturity constants, console behavior or safety claims are baked in; verify a current primary source for every vendor claim or peer benchmark actually relied upon. Note published sample, period, placement, unit and comparability or label no comparable benchmark.
+
+## 6. Deliver a decision record
+
+Lead with answers to the owner's exact questions, including denominators, horizon, source and uncertainty. Follow with verified observations, missing evidence, plausible explanations, proposed test and next owner gate. Keep an evidence ledger (references, scope, cut, calculation, definitions and exclusions) in the approved private decision system, not raw extracts here. Link existing issue and review record; an independent reviewer checks the original source receipts and calculation, plus interpretation and alternative hypotheses. State "insufficient evidence" where appropriate. Do not open new product initiatives merely because a metric can be measured.
+
+### Optional fixed-duration trial aggregate receipt
+
+Use [product-analytics-trial-receipt.json](../templates/product-analytics-trial-receipt.json) for one bounded use case: mutually exclusive cohort rows with a fixed declared maturity age. It is intentionally incomplete. It is not an SQL extractor, statistical test, live data validator or authorization system. Source systems must resolve identity, deduplication, eligibility, privacy and the cut before exporting aggregates. Use other appropriate records for variable expiry or repeated trials with overlapping unit populations; don't force them into this receipt.
+
+Before collection, store a plan-only object (the template's plan field) under independent reviewer control, with exact UTC cut, source/definition revision and stable row IDs. Compute canonical SHA256 using the optional offline CLI:
+
+```sh
+python3 -I scripts/check_product_analytics.py --plan-digest path/to/approved-plan.json
+python3 -I scripts/check_product_analytics.py --expected-plan-sha256 "$APPROVED_PLAN_SHA256" path/to/aggregate-receipt.json
+```
+
+Run the first command before collecting, then retrieve the pin independently; never pin a completed observation record. The checker validates strict fields, window, cut, declared maturity age, row inventory, count partition, and supplied authoritatively sourced aggregate reconciliation. Outputs are only record consistency (exit 0), insufficient evidence (exit 2), or HOLD (exit 2). It marks unresolved mature outcomes or insufficient mature samples as insufficient evidence, even when count arithmetic agrees. It does not authenticate authorization, actual data or any source, evaluate statistical power, verify that strata are disjoint, compute a price-test winner or grant any action. A clean record may still be insufficient for the question; reviewer judgment and source readback remain mandatory. Source references are opaque tokens; never pass actual identifiers.
+
+## Provenance and boundaries
+
+Original playbook practice informed by Charles Liu's [analytics deep-dive skill](https://github.com/LemonFace0309/charles-skills/tree/feb89e7b353bfd650a1a48c9bb3f8a8d6bfe13ce/skills/qol/charles-analytics-deep-dive), exact commit feb89e7b353bfd650a1a48c9bb3f8a8d6bfe13ce, [MIT license](https://github.com/LemonFace0309/charles-skills/blob/feb89e7b353bfd650a1a48c9bb3f8a8d6bfe13ce/LICENSE). Reviewed SKILL, angles, metrics, report, stores and benchmarks references; this implementation is original and does not copy its scripts, provider commands, benchmarks, fixed trial buffers or statistical defaults. Vendor behavior and fee/test guidance in the referenced skill were not validated for a live product; they confer no authority.

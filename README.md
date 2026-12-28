@@ -67,6 +67,7 @@ Use the [shared evidence contract](practices/evidence-contract.md) to keep scope
 | [Contract/dependency compatibility](practices/contract-testing.md) | [Version-pair receipt](templates/version-pair-evidence.md) |
 | [Performance and operational coverage](practices/operational-evidence.md) | [Operational evidence](templates/operational-evidence.json) |
 | [Component catalog and acceptance trace](practices/component-catalog.md) | [Component catalog](templates/component-catalog.json) |
+| [Product and subscription analytics](practices/product-analytics.md) | [Fixed-duration trial aggregate receipt](templates/product-analytics-trial-receipt.json) |
 
 The standard-library validators are offline and optional; their output checks supplied record consistency, not evidence authenticity or release authority. No new platform or paid tool is required.
 
