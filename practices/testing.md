@@ -23,6 +23,7 @@ Status: approved by the owner on 24 December 2026. Date reflected: 1 December 20
 | Migrations | Forward (and down, where it exists) on a throwaway copy; the read-back query; the [access check](deploy-and-rollback.md#database-migrations) after every run, including one that stopped partway |
 | New error path | The error says what failed in words already approved, and a redaction test shows no secret in it |
 | Screen | A simulator walk (Tier 1) or device walk (Tier 2), recorded per row; anything a simulator cannot exercise is listed as cannot be simmed |
+| Existing redesign | Use the pinned [redesign acceptance register](https://github.com/tatesocha/design-skills/blob/66b7fd75f31719742e639618bd81e1d083645545/skills/design/artifact-preflight/references/redesign-acceptance.md) for actual before/after evidence and owner-approved material drops; scoped behavior-preserving fixes retain the normal test bar. |
 
 ## End-to-end
 
