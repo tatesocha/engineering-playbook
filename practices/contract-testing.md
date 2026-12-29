@@ -25,3 +25,5 @@ Record unavailable levels as NOT_RUN with the reason. Never upgrade a synthetic 
 ## Closing the gate
 
 Keep the fixture, expected dispositions and raw receipts separate from the code under test. An independent reviewer verifies the exact candidate and reruns representative rows and the negative control. Use the [version-pair evidence receipt](../templates/version-pair-evidence.md). This practice does not authorize provider interaction, a deploy, migration, production write or rollback; use the existing approval rules in [deploy and rollback](deploy-and-rollback.md). A local rehearsal is not a live release.
+
+For cross-system operational imports, handoff, provenance and bounded tool comparisons, use the [operational data workflow practice](operational-data-workflow.md) alongside this existing gate. Date reflected: 28 December 2026.

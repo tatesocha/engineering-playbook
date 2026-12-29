@@ -89,3 +89,5 @@ Tests and walks that write to production (a test signup, a sandbox purchase, a s
 ## Coverage
 
 No coverage percentage target. Coverage is reviewed by risk: every path on the bug hunt's ranked list (other users' data, money, production writes, code execution) has a test.
+
+For cross-system operational imports, handoff, provenance and bounded tool comparisons, use the [operational data workflow practice](operational-data-workflow.md) alongside this existing gate. Date reflected: 28 December 2026.

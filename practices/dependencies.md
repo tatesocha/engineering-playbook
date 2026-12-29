@@ -30,3 +30,5 @@ Status: approved by the owner on 24 December 2026. Date reflected: 1 December 20
 2. **A cap at the provider before first use,** because an in-app cap does not stop a leaked key or a loop that bypasses the app. Use a hard spend limit where the provider has one. Where it only offers a budget alert, set the alert and add a circuit breaker in the app that stops paid calls when the day's spend passes its limit.
 3. **An in-app cap per user or per day as well,** checked before the paid call, not after. The provider cap is the backstop; the in-app cap is what users meet.
 4. **Know the cost of one run.** Each paid operation (one model call path, one render, one GPU job) has a measured cost per run written next to its cap, so a price or plan change can be checked against it.
+
+For cross-system operational imports, handoff, provenance and bounded tool comparisons, use the [operational data workflow practice](operational-data-workflow.md) alongside this existing gate. Date reflected: 28 December 2026.

@@ -98,3 +98,5 @@ underlying receipts; an independent reviewer checks actual separation and source
 count, statistic and units (for example, p95-latency in ms). Each required signal has a predeclared expected
 control result and a matching observed isolated control. The checker supports UTC timestamps to whole seconds,
 nonnegative measures, ge/le comparisons, and ratio, ms, seconds, count or bytes units.
+
+For cross-system operational imports, handoff, provenance and bounded tool comparisons, use the [operational data workflow practice](operational-data-workflow.md) alongside this existing gate. Date reflected: 28 December 2026.

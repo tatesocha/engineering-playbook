@@ -23,6 +23,7 @@ For the text templates above, replace every `<...>` and delete lines that do not
 | [version-pair-evidence.md](version-pair-evidence.md) | Compatibility, actual readback, restart and rollback evidence |
 | [operational-evidence.json](operational-evidence.json) | Predeclared thresholds, expected observations and isolated controls |
 | [component-catalog.json](component-catalog.json) | Owner, source/build/runtime and requirement-to-test trace |
+| [operational-data-adoption.md](operational-data-adoption.md) | Native versus candidate comparison, named authority and exact adoption gate |
 | [product-analytics-trial-receipt.json](product-analytics-trial-receipt.json) | Frozen read-only fixed-duration trial aggregate, maturity and transaction reconciliation |
 
 See the [shared evidence contract](../practices/evidence-contract.md). These templates are fictional or intentionally incomplete; a structural pass is not actual execution or a release authorization.
