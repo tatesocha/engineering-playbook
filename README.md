@@ -12,6 +12,7 @@ No product code lives here.
 | [`case-studies/`](case-studies/) | Why each rule exists, with the trade-offs: [1 release cut](case-studies/01-release-cut-policy.md), [2 proof gate](case-studies/02-proof-gate.md), [3 risk-tiered merge](case-studies/03-risk-tiered-merge.md), [4 read-only agent bridge](case-studies/04-meeting-room-agents-and-bridge.md), [5 agent skills and CI spend](case-studies/05-agent-workflow-skills-and-cost.md) |
 | [`guides/`](guides/) | Technical primers: [embeddings and loss for clothing](guides/embeddings-for-clothing.md) |
 | [`skills/bug-hunt/`](skills/bug-hunt/SKILL.md) | The bug-hunt review: procedure, 13 bug-class checklists, report template, the surface-map and dependency-advisory scripts, and a [sample run](skills/bug-hunt/examples/sample-report.md) |
+| [`skills/operational-data-workflow/`](skills/operational-data-workflow/SKILL.md) | Cross-system data contracts, reconciliation, durable handoff, independent verification and bounded learning tooling |
 | [`templates/`](templates/) | Files to copy into a product repo: PR and bug templates, a starter `CLAUDE.md`, decision record, postmortem, Dependabot config |
 | [`scripts/`](scripts/) | Repo checks: [`check_links.py`](scripts/check_links.py) |
 | [`tests/`](tests/) | Unit tests for the scripts and the skill's structure |
@@ -67,7 +68,10 @@ Use the [shared evidence contract](practices/evidence-contract.md) to keep scope
 | [Contract/dependency compatibility](practices/contract-testing.md) | [Version-pair receipt](templates/version-pair-evidence.md) |
 | [Performance and operational coverage](practices/operational-evidence.md) | [Operational evidence](templates/operational-evidence.json) |
 | [Component catalog and acceptance trace](practices/component-catalog.md) | [Component catalog](templates/component-catalog.json) |
+| [Operational data workflow](practices/operational-data-workflow.md) | [Candidate adoption receipt](templates/operational-data-adoption.md) |
 | [Product and subscription analytics](practices/product-analytics.md) | [Fixed-duration trial aggregate receipt](templates/product-analytics-trial-receipt.json) |
+
+For cross-system operational data or workflow-tool adoption, invoke `/engineering-playbook:operational-data-workflow` in Claude Code, or use [the skill in a clone](skills/operational-data-workflow/SKILL.md) with another coding agent. It pairs existing evidence contracts with bounded candidate comparisons, not a dependency install.
 
 The standard-library validators are offline and optional; their output checks supplied record consistency, not evidence authenticity or release authority. No new platform or paid tool is required.
 

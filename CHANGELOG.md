@@ -2,6 +2,10 @@
 
 The plugin version in `.claude-plugin/plugin.json` and `marketplace.json` follows this file. Installed copies update when the version changes, so every change to `skills/` bumps it here.
 
+## 1.3.0 (2026-12-28)
+
+- Add operational data workflow skill, native-versus-candidate adoption receipt and companion practice for data contracts, durable event handoff, lineage and frozen evaluation. References only; no additional packages or external effects.
+
 ## 1.2.0 (2026-12-22)
 
 - Bug hunt: proof as an attack beside a control, with a verdict of proven, disproven, inconclusive, or not run; inconclusive never counts as safe (gate question 6, report template, sample report).

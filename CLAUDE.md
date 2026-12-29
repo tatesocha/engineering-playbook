@@ -1,6 +1,6 @@
 # Instructions for this repository
 
-A public playbook: Markdown policies, case studies, and the bug-hunt skill. No product code.
+A public playbook: Markdown policies, case studies, and portable engineering skills. No product code.
 
 ## Before handing back any change
 - Run `python3 -I scripts/check_links.py` and `python3 -m unittest discover -s tests -t .`. Quote both results.
@@ -15,6 +15,9 @@ A public playbook: Markdown policies, case studies, and the bug-hunt skill. No p
 
 ## Versions
 - Any change under `skills/` bumps the version in both `.claude-plugin/` manifests and adds an entry at the top of `CHANGELOG.md`, because installed plugins only update when the version changes. `tests/test_skill_structure.py` checks the three agree.
+
+## Operational data workflow skill
+- For cross-system imports, reconciliation, durable event handoffs, independent readback or evidence-bound learning comparisons, read [skills/operational-data-workflow/SKILL.md](skills/operational-data-workflow/SKILL.md). The skill reuses existing evidence records, and neither references nor this routing grant dependency or execution permission.
 
 ## Bug-hunt skill
 - Every bug class the map script emits (`RULES` in `skills/bug-hunt/scripts/map_surface.py`) has a checklist in `skills/bug-hunt/classes/<class>.md` and a row in the SKILL.md class table. `tests/test_skill_structure.py` enforces this.
