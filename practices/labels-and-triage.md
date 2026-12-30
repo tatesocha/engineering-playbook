@@ -54,8 +54,8 @@ flowchart LR
   Q --> IP[In progress]
   IP --> PR[Pull request: type line, item id]
   PR --> R{Risk label from pipeline}
-  R -->|low| AM[Merges once checks pass on the head]
-  R -->|medium| MM[Agent merges after the sweep]
+  R -->|low| AM[Reviewed exact head and authorized merge]
+  R -->|medium| MM[Sweep independent review and authorized merge]
   R -->|high| RV[Human review]
   AM --> D[Done with proof record]
   MM --> D

@@ -54,7 +54,7 @@ flowchart TD
 
 ## Quality before and after a release
 
-**Before a release.** A bug fix counts as done only when its repro is shown failing on a build before the fix, and passing on the same build after it. A fix with no after-proof stays open. Anything the simulator cannot exercise is marked as needing a device check, and it is not counted as verified until a device run confirms it. Added 21 December 2026: the [new-user check](../practices/testing.md#new-user-check-before-each-release) runs before each cut, because a demo account full of data hides the empty, loading, failure, and large-text screens.
+**Before a release.** A bug fix counts as done only when the identical repro fails on the original revision/build and passes on the fixed revision/build, under identical recorded conditions except the intended fix, with both source/artifact identities recorded ([bug lifecycle](../practices/bug-lifecycle.md#prove)). Clarified 30 December 2026. A fix with no after-proof stays open. Anything the simulator cannot exercise is marked as needing a device check, and it is not counted as verified until a device run confirms it. Added 21 December 2026: the [new-user check](../practices/testing.md#new-user-check-before-each-release) runs before each cut, because a demo account full of data hides the empty, loading, failure, and large-text screens.
 
 **After a release.** Every cut gets a dated walk record. Each row gets a written pass or fail, even when it passes. Silence is not a result. Any bug found after a cut is logged against that cut.
 
@@ -69,7 +69,7 @@ Walks never block a merge. Tier 1 and Tier 2 items are tracked until they are wa
 
 ## Measures
 
-Counted from the cut reports, never estimated. No verified counts are published here yet.
+Counted from the cut reports, never estimated. Case-specific product outcome counts remain unavailable; the [30-day public playbook baseline](evidence/2026-11-30-30-day-baseline.md) reports a separate measured population and a prospective outcome collection method. It does not establish this case study’s effectiveness.
 
 | Measure | Source |
 |---|---|

@@ -27,12 +27,12 @@ flowchart TD
 | 2. Build and open the PR | Draft PR with the tracked id in the title and a type line | Labels set from the body; risk tier set by a workflow; for bug work, the repro shown failing before the fix |
 | 3. Verify | Type check, every guard script, required CI checks, automatic review | Review threads answered and resolved |
 | 4. Validate | Simulator walk; design parity against the approved frame | Anything the simulator cannot exercise is marked cannot be simmed and goes to a device |
-| 5. Merge by risk | `risk: low` (docs, scripts, tests) merges once the checks pass locally on the head, and GitHub's auto-merge, where it is on, also waits for the required hosted checks; `risk: medium` (app code) merged by an agent after the sweep; `risk: high` waits for a person | [Case study 3](../case-studies/03-risk-tiered-merge.md) |
+| 5. Merge by risk | The historical team flow: eligible low risk after exact-head local checks, medium after the sweep, high waits for a person; independent review, required hosted checks and explicit scoped authorization still apply. Separate authorized merger is the portable default | [Case study 3](../case-studies/03-risk-tiered-merge.md) |
 | 6. Ship and watch | App build to TestFlight, web deploy, analytics and error monitoring | Production writes need a human go-ahead; no agent deploys alone; a weekly job reports the low-risk revert rate |
 | 7. Error capture | Client errors reported with name and screen only | No message, props, or user id leaves the device |
 | 8. Error intake (planned) | A scheduled routine files one tracked item per error cluster | Read-only |
 | 9. Real-time fix (planned) | One remote agent session per item, on its own `claude/error-fix-<item-id>` branch, draft PR; at most three at once | Migrations, edge and web deploys, and production writes run serially with a human go-ahead first; a human approves dispatch |
-| 10. Reproof | The step 9 repro run again on the fixed build | Done only when both the failing and the passing proof are linked |
+| 10. Reproof | The step 9 repro run again on the fixed build | Done only when failing original and passing fixed proof, both exact source/build identities and comparable repro conditions are linked |
 
 ## The reproof loop
 

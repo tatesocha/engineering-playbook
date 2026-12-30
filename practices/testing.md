@@ -14,7 +14,7 @@ Status: approved by the owner on 24 December 2026. Date reflected: 1 December 20
 
 | Change | Required test |
 |---|---|
-| Bug fix | A test that fails before the fix and passes after it, on the same commit ([bug lifecycle](bug-lifecycle.md)). The PR names it. |
+| Bug fix | The identical test fails on the exact original revision/build and passes on the exact fixed revision/build, with the same recorded conditions except the intended fix ([bug lifecycle](bug-lifecycle.md#prove)). The PR names the test and both identities; missing or noncomparable proof is HOLD. |
 | Every bug fix | Also a property test over generated inputs (Hypothesis for Python, fast-check for TypeScript) that states the invariant the bug broke, with the failing input pinned as an explicit example (`@example` in Hypothesis, the `examples` option in fast-check) so it runs every time, because the repro covers one input and the property covers its neighbours. Do not rely on a saved failure database to keep the case, since Hypothesis can drop it on an upgrade. When a bug has no input to generate (a wrong word in copy), the PR says so and names the check that guards it instead. |
 | New behaviour | Unit tests for the logic, and one test at the boundary the user or caller touches (route, function, screen) |
 | Auth, permissions, RLS | A test per role: the allowed caller succeeds, another user and an anonymous caller are refused |

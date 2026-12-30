@@ -21,6 +21,7 @@ labels: "type: bug"
 
 **Owner:** <!-- one person or agent -->
 
-<!-- Closes only when: the fix is merged, the repro failed before and passes after on the same build,
+<!-- Closes only when: the fix is merged, the identical repro failed on the original revision/build and passed on the fixed revision/build,
+     both exact source and applicable artifact identities and the comparable conditions are recorded,
      a property test pins the failing input,
      and any step only a device can run is listed with an owner instead of counted as passed. -->

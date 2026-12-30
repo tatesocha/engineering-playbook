@@ -46,6 +46,10 @@ Medium-risk changes now auto-merge only with a `sweep: clean` label and a `Proof
 
 The policy and flow on this page record the rule as first written. The bar for "checks pass" is now the checks run locally on the pull request's head commit, with the result quoted ([testing](../practices/testing.md#every-change), rule 3). GitHub's auto-merge, where it is on, still waits for the hosted checks the repository requires; a low-risk change whose local run passed can also be merged by an agent ([merging and production](../practices/merging-and-production.md#merging), rule 1).
 
+## Update, 30 December 2026: portability and evidence
+
+The historical team policy above is not a default for another organization. Start with separate review and an authorized separate merger. A narrow author-initiated merge class requires explicit standing owner authorization for that repository and tier, exact-candidate independent non-author review, all required checks, and a predeclared measured reliability cohort with follow-up and revocation criteria. The original policy and its trade-offs remain as historical context. See [merging and production](../practices/merging-and-production.md#merging) and the [public evidence baseline](evidence/2026-11-30-30-day-baseline.md). No autonomous reversal-rate claim is currently established.
+
 ## Flow
 
 ```mermaid
@@ -79,7 +83,7 @@ flowchart TD
 
 ## Measures
 
-Counted from workflow labels and the revert-rate job, never estimated. No verified counts are published here yet.
+Counted from workflow labels and the revert-rate job, never estimated. Case-specific product outcome counts remain unavailable; the [30-day public playbook baseline](evidence/2026-11-30-30-day-baseline.md) reports a separate measured population and a prospective outcome collection method. It does not establish this case study’s effectiveness.
 
 | Measure | Source |
 |---|---|

@@ -60,7 +60,7 @@ Only what an agent would otherwise get wrong:
 - Never skip or disable a test to get green. Say which test fails and why.
 
 ## Merging
-- risk: low merges once the checks pass locally on its head commit. Do not ask again for each one.
+- risk: low needs exact-head checks, an independent reader and authorized merger. A scoped standing approval is optional; do not infer one from this example.
 - Anything that touches the database schema waits for the owner's typed approval.
 
 ## Done means
