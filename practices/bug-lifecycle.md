@@ -2,7 +2,7 @@
 
 How a bug moves from report to closed, and what proof closes it. Findings from a [bug hunt](../skills/bug-hunt/SKILL.md) enter at Intake like any other bug.
 
-Date reflected: 12 November 2026. Property test per fix, root cause at fix, and bug families added 21 December 2026.
+Date reflected: 12 November 2026. Property test per fix, root cause at fix, and bug families added 21 December 2026. Original/fixed build identities and comparable repro conditions clarified 30 December 2026.
 
 ## The stages
 
@@ -13,8 +13,8 @@ Intake, track, fix, validate, prove, close, then watch after the next cut.
 | Intake | The bug is one tracked item with a symptom, a surface, and the build or commit where it was seen. |
 | Track | The item has a type label, one owner, and a status that matches reality. |
 | Fix | A failing repro exists on the build before the fix, and the fix is limited to what the repro needs. |
-| Validate | The same repro is run after the fix, on the same build, and the result is recorded. |
-| Prove | The proof record has the fixing commit, the before and after repro, and a walk outcome per row. |
+| Validate | The identical repro is run on the distinct fixed build under the original recorded conditions; both revisions and results are recorded. |
+| Prove | The proof record has the original and fixing commits, before and after artifact identities where applicable, the comparable conditions and a walk outcome per row. |
 | Close | The fix is merged and the proof record is attached. |
 | Watch | Any recurrence after the next cut is logged against that cut. |
 
@@ -43,7 +43,7 @@ Intake, track, fix, validate, prove, close, then watch after the next cut.
 
 ## Validate
 
-- Re-run the same repro after the fix, on the same build, and record the result.
+- Run the identical repro on the original revision/build (fail) and fixed revision/build (pass). Pin both full source SHAs and, where applicable, built artifact IDs or digests. Record the same test input/fixture, repro steps or test version, runtime/device, configuration, dependency versions, and starting state. Keep conditions identical except the intended fix; document any unavoidable difference and independently establish comparability, or mark the proof HOLD.
 - Report results in two lists, never mixed:
   - **Walked:** the repro was run and the result was seen. Pass or fail.
   - **Cannot be simmed:** the step needs a real device, a real account, a purchase, push, or the camera. Name the reason and the owner who can run it. Never report these as verified.
@@ -55,7 +55,7 @@ Intake, track, fix, validate, prove, close, then watch after the next cut.
 The proof record for a bug holds:
 
 - the PR link and the commit SHA that landed on main;
-- the failing repro before the fix, and the passing repro after it, on the same build;
+- the failing original revision/build and passing fixed revision/build, exact source SHAs and artifact identities where applicable, the identical recorded reproduction conditions (except the intended fix), and observed results;
 - the name of the property test and the pinned failing input;
 - the walk outcome for each row, including silence-is-not-a-result rows marked as not run;
 - the cut the fix shipped in, once it is cut.

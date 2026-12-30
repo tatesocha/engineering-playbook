@@ -53,7 +53,7 @@ A scheduled sweep compares open handoffs against the checklist and flags any han
 
 ## Measures
 
-Counted from the sweep reports, never estimated. No verified counts are published here yet.
+Counted from the sweep reports, never estimated. Case-specific product outcome counts remain unavailable; the [30-day public playbook baseline](evidence/2026-11-30-30-day-baseline.md) reports a separate measured population and a prospective outcome collection method. It does not establish this case study’s effectiveness.
 
 | Measure | Source |
 |---|---|
