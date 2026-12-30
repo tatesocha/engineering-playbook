@@ -38,6 +38,7 @@ Intake, track, fix, validate, prove, close, then watch after the next cut.
 - Change only what the repro needs. Unrelated cleanup goes in its own item.
 - Add a property test that states the invariant the bug broke, with the failing input pinned as an explicit example ([testing](testing.md#by-kind-of-change)), because the repro proves one input and the property covers the inputs next to it.
 - Write the root cause on the item in one line: the assumption that was wrong, not the symptom. It is what groups the bug into a family.
+- If two attempted corrections depend on the same assumption and fail the same acceptance gate, pause that approach. Write the shared assumption and a bounded observation that would distinguish it from a plausible alternative; run the check against pinned evidence or mark it held. Resume only with a supported premise; retain both failed attempts and do not loosen the gate.
 - Never skip, disable, or quarantine a test to get green.
 
 ## Validate
