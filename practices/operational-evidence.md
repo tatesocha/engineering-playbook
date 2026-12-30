@@ -100,3 +100,11 @@ control result and a matching observed isolated control. The checker supports UT
 nonnegative measures, ge/le comparisons, and ratio, ms, seconds, count or bytes units.
 
 For cross-system operational imports, handoff, provenance and bounded tool comparisons, use the [operational data workflow practice](operational-data-workflow.md) alongside this existing gate. Date reflected: 28 December 2026.
+
+## Measure delivery outcomes, not merge speed
+
+Date reflected: 30 December 2026. For a product release, keep actual production artifact/revision, observed deployment time, failed or unplanned corrective deployment linkage, recovery readback and consequence in the existing release record. A PR creation-to-merge statistic cannot establish production change lead time. Measure within comparable product and release surfaces, and keep missing or unobserved records in the coverage report. Do not rank products on heterogeneous metrics or infer a quality improvement from deployment count.
+
+The [DORA delivery measurement guide](https://dora.dev/guides/dora-metrics/) is a primary reference for change-to-production lead time, deployment frequency, recovery from failed deployments, change fail rate and deployment rework. Use only measures whose actual production-release populations and failure/restore records can be reconciled. A green deployment or local test does not establish a successful customer outcome.
+
+For repeatable Python performance experiments, [Airspeed Velocity](https://github.com/airspeed-velocity/asv) (BSD-3-Clause) is an optional history tool, not a required dependency. First use the existing verification and paired-comparison receipts and the current benchmark runner. Where longitudinal history is genuinely missing, compare the exact original and candidate revisions on the same isolated machine/runtime, dependency pins and frozen workload, repeat interleaved runs, verify correctness independently, and retain results including failures, unavailable runs and resource measures. Report time distribution and uncertainty separately from actual billed expenditure. Adopt a new tool only after a bounded comparison demonstrates incremental value; no installation or new job is implied.

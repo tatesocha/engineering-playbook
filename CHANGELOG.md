@@ -4,7 +4,7 @@ The plugin version in `.claude-plugin/plugin.json` and `marketplace.json` follow
 
 ## 1.3.0 (2026-12-28)
 
-- Documentation update, 2026-12-30: focus the README on accountable multi-agent engineering, preserve the prior complete reference, add a measured public 30-day baseline, and clarify before/after artifact identity and portable merge authorization. No plugin behavior change.
+- Documentation update, 2026-12-30: focus the README on accountable multi-agent engineering, preserve the prior complete reference, add a measured public 30-day baseline, and clarify before/after artifact identity and portable merge authorization. No plugin behavior change. A real owner-reported publication correction is recorded as a bounded product case; delivery, performance measurement and postmortem references extend existing practices.
 
 - Add operational data workflow skill, native-versus-candidate adoption receipt and companion practice for data contracts, durable event handoff, lineage and frozen evaluation. References only; no additional packages or external effects.
 

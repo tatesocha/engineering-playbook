@@ -18,9 +18,9 @@ Date reflected: 30 December 2026. These are practices from a specific team, not 
 
 ## Evidence of the practice
 
-The first public 30-day baseline covers 20 merges in this playbook repository, with a median creation-to-merge elapsed time of 6m 34s. That is lead time, not verification duration. A public hosted verification run completed successfully. Autonomous merge reliability, escaped production defects, actual CI expenditure and caught incomplete handoffs are not yet established.
+**[From bug report to verified production fix](case-studies/06-from-bug-report-to-verified-production-fix.md).** An owner reported that a public research portal still showed an earlier edition after an approved source merge. The release was not complete. After the authorized publication step, independent readback matched all seven PDFs and four downloads at the public URLs. The case shows the report, investigation, evidence, release decision and observed outcome, including what remained unverified.
 
-Read the [evidence baseline and measurement contract](case-studies/evidence/2026-11-30-30-day-baseline.md), including the denominator, collection method, limitations and next measures. The product [case studies](case-studies/) explain decisions and trade-offs; they are not substitutes for measured outcomes.
+Read the other [product case studies](case-studies/) for design trade-offs. The [public evidence baseline](case-studies/evidence/2026-11-30-30-day-baseline.md) supports longitudinal measurement; it is not product-quality evidence. Paying-customer application outcomes and verified reductions in engineering spend remain a separate evidence priority.
 
 ## How the pieces fit
 
@@ -42,9 +42,16 @@ flowchart LR
 4. A merge is not proof of deployment or customer acceptance. Record the exact release, outcome and any remaining hold.
 5. A defect gets its own fail-first repro and property test. Audit equivalent paths, fix confirmed variants and retain the proof.
 
-## Layout
+## Across the playbooks
 
-The primary path is the operating handbook. Everything else supports it, rather than competing for the repository's identity.
+One evidence loop connects the disciplines. Each playbook owns its part; the evidence and decision record travel with the work.
+
+- [Research](https://github.com/tatesocha/content-research-playbook) establishes the question, sources, measurable premise and limits.
+- [Design](https://github.com/tatesocha/design-skills) turns that premise into a coherent interaction or visual argument, with alternatives and reviewable proof.
+- Engineering scopes the selected work, tests the exact change, obtains independent review and required approvals, then verifies the release and its observed outcome.
+- Research revisits the claim against those outcomes. Record what changed, what remains unknown and the next decision; the [product decision contract](https://github.com/tatesocha/product-management-playbook/blob/main/docs/decision-contract.md) preserves this continuity without creating a second queue.
+
+## Layout
 
 | Collection | Purpose |
 |---|---|
@@ -55,7 +62,7 @@ The primary path is the operating handbook. Everything else supports it, rather 
 | [Scripts](scripts/) and [tests](tests/) | Offline checks of the supplied evidence and repository integrity |
 | [Technical guides](guides/) | Supporting primers; not required for adopting the operating model |
 
-The [complete reference](REFERENCE.md) retains the prior README, every previous link, installation instructions, diagram, definitions, examples and acknowledgments. No existing guide, skill, template, script or case study has been removed or moved.
+For installation, definitions, diagrams, artifact index and technical background, see the [complete reference](REFERENCE.md).
 
 ## Portable evidence and continuity
 
