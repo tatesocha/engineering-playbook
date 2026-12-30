@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "comparison_id": "fictional-pair",
+  "author": "builder",
+  "arms": {
+    "A": "8ba8496a2525ae171ffd104d632dede6ef418d9b95962a9d88e2fcdbc8d48d24",
+    "B": "dda18a0e21ae47c53b4309434cbc02ae8bf764fa83a6defbb719431242722aa7"
+  },
+  "mechanics_sha256": "fb0707c09ab1f46a0e370bb27f0dc904c3831f93314263a43f34099954ce8c11",
+  "environment_sha256": "01be30bb4a27765c37462e6bf2a0bf8b6c109f9be9d81e6fd56455db1a736a43",
+  "model_sha256": "ac74aa778fa066ac675df99006e94641c333696acdbc99604722e7b4ed968167",
+  "rubric_sha256": "8f46e0369256147c5a37edb9b79d0194de68691cd7148a97fe8bc31b8fd9a77a",
+  "minimum_candidate_acceptance_ppm": 750000,
+  "max_acceptance_degradation_ppm": 0,
+  "cases": [
+    {
+      "case_id": "heldout-task",
+      "input_sha256": "0ebb429fa86d481c2630fac53db1c91cffed5d4d41d1021c179444eb67e7ee0b",
+      "orders": [
+        "ABBA",
+        "BAAB"
+      ]
+    }
+  ]
+}
