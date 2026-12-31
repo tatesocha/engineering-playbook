@@ -27,3 +27,14 @@ class PublicOutcomeBaseline(unittest.TestCase):
         # Original Git blob SHA from pinned pre-reorganization main.
         expected = "f02fec46c15acd504e21c2dca47c45723e4828b8"
         self.assertEqual(hashlib.sha1(f"blob {len(archived)}\0".encode() + archived).hexdigest(), expected)
+
+
+    def test_flagship_case_has_evidence_stages_and_explicit_limits(self):
+        case = (ROOT / "case-studies/06-from-bug-report-to-verified-production-fix.md").read_text()
+        readme = (ROOT / "README.md").read_text()
+        self.assertEqual(re.findall(r"^## (\d+)\.", case, re.M), [str(i) for i in range(1,10)])
+        for required in ("owner-reported", "not a verified paying-customer complaint", "cost is unavailable", "not an escaped customer bug"):
+            self.assertIn(required.lower(), case.lower())
+        self.assertIn("case-studies/06-from-bug-report-to-verified-production-fix.md", readme)
+        self.assertNotIn("rather than competing for the repository's identity", readme)
+        self.assertNotIn("No existing guide, skill, template, script or case study has been removed or moved", readme)
