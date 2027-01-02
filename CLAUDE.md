@@ -16,6 +16,9 @@ A public playbook: Markdown policies, case studies, and portable engineering ski
 ## Versions
 - Any change under `skills/` bumps the version in both `.claude-plugin/` manifests and adds an entry at the top of `CHANGELOG.md`, because installed plugins only update when the version changes. `tests/test_skill_structure.py` checks the three agree.
 
+## Evidence-gated learning skill
+- Date reflected: 1 January 2027. For recurring friction, workflow/rule improvement and paired validation, use [skills/evidence-gated-learning/SKILL.md](skills/evidence-gated-learning/SKILL.md). Never let faster execution or a structural receipt waive independent review, required checks or authority.
+
 ## Operational data workflow skill
 - For cross-system imports, reconciliation, durable event handoffs, independent readback or evidence-bound learning comparisons, read [skills/operational-data-workflow/SKILL.md](skills/operational-data-workflow/SKILL.md). The skill reuses existing evidence records, and neither references nor this routing grant dependency or execution permission.
 

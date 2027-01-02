@@ -21,6 +21,7 @@ For the text templates above, replace every `<...>` and delete lines that do not
 | [checkpoint-ledger.json](checkpoint-ledger.json) | Metadata-only cross-tool owner, source and blocker handoff |
 | [evaluation-manifest.json](evaluation-manifest.json) | Frozen split, case IDs, labels, scorer and replay/mutation inventory |
 | [paired-evaluation-manifest.json](paired-evaluation-manifest.json), [paired-evaluation-receipt.json](paired-evaluation-receipt.json) | Private experiment record (fictional examples) | Optional frozen paired instruction comparisons in the [existing testing gate](../practices/testing.md#blinded-paired-instruction-comparisons-optional) |
+| [learning-candidate.md](learning-candidate.md) | Optional private learning review packet attached to the existing decision record |
 | [version-pair-evidence.md](version-pair-evidence.md) | Compatibility, actual readback, restart and rollback evidence |
 | [operational-evidence.json](operational-evidence.json) | Predeclared thresholds, expected observations and isolated controls |
 | [component-catalog.json](component-catalog.json) | Owner, source/build/runtime and requirement-to-test trace |
