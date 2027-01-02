@@ -15,6 +15,7 @@ Use when the same defect, false hold, excessive review, repeated instruction or 
 - Read the existing instructions, implementation, logs, and decision record before proposing a change. Fix predictable failures in design or code first; enforce repeatable invariants in deterministic checks; use prose only for judgment that cannot be expressed in code.
 - Prove one representative task manually at the actual entry point, including the expected outcome and failure control. Turn a confirmed defect into a fail-first regression, property test, and equivalent-path audit under the [bug lifecycle](../../practices/bug-lifecycle.md).
 - Define the task, condition, standard, deadline and finite compute budget. Keep ordinary cold-path fixes simple; for hot paths, measure the resource floor, profile, and keep only verified gains.
+- For stateful workflows with important ordering or revision invariants, consider a bounded [executable model and actual trace replay](../../practices/testing.md#executable-models-for-stateful-workflows-optional). Model proof is not application proof; retain counterexamples and existing behavior-review requirements.
 - Use one owner per task. Assign specialists to separable work, an independent reviewer to the exact candidate, and a grader who cannot see the treatment. Parallelize independent work only. Report checkpoints and blockers through the existing record rather than opening a second queue.
 
 ## Compare one candidate
