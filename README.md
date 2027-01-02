@@ -4,7 +4,7 @@
 
 The playbook connects the cost of a decision to the evidence behind the change: scope it, build it, prove it, review it, release it, then check what actually happened. It grew out of small-team work on Volley, Onbrand, The Desk and Portwell. No product code lives here.
 
-Date reflected: 30 December 2026. These are practices from a specific team, not authority to act in another organization's systems.
+Date reflected: 1 January 2027. These are practices from a specific team, not authority to act in another organization's systems.
 
 ## Start here
 
@@ -13,6 +13,7 @@ Date reflected: 30 December 2026. These are practices from a specific team, not 
 | Define the work and separate decisions from implementation | [Interview before building](practices/interview-before-building.md) · [agent harness](practices/agent-harness.md) |
 | Coordinate agents without losing ownership | [Agent workflow](practices/agent-workflow.md) · [instruction files](practices/instruction-files.md) · [labels and triage](practices/labels-and-triage.md) |
 | Verify a change and prevent repeated defects | [Testing](practices/testing.md) · [bug lifecycle](practices/bug-lifecycle.md) · [evidence contract](practices/evidence-contract.md) |
+| Improve repeated workflows using measured evidence | [Evidence-gated learning](skills/evidence-gated-learning/SKILL.md) |
 | Decide who may merge, what may ship and when to stop | [Merging and production](practices/merging-and-production.md) · [deploy and rollback](practices/deploy-and-rollback.md) |
 | Keep outcomes visible after release | [Operational evidence](practices/operational-evidence.md) · [incidents](practices/incidents.md) · [records that update](practices/records-that-update-themselves.md) |
 
@@ -49,7 +50,7 @@ One evidence loop connects the disciplines. Each playbook owns its part; the evi
 - [Research](https://github.com/tatesocha/content-research-playbook) establishes the question, sources, measurable premise and limits.
 - [Design](https://github.com/tatesocha/design-skills) turns that premise into a coherent interaction or visual argument, with alternatives and reviewable proof.
 - Engineering scopes the selected work, tests the exact change, obtains independent review and required approvals, then verifies the release and its observed outcome.
-- Research revisits the claim against those outcomes. Record what changed, what remains unknown and the next decision; the [product decision contract](https://github.com/tatesocha/product-management-playbook/blob/main/docs/decision-contract.md) preserves this continuity without creating a second queue.
+- Research and content revisit the claim against those outcomes. Approved evidence feeds publication drafts; actual distribution and measured results inform a new hypothesis. Record what changed, what remains unknown and the next decision; the [product decision contract](https://github.com/tatesocha/product-management-playbook/blob/main/docs/decision-contract.md) preserves this continuity without creating a second queue.
 
 ## Layout
 
